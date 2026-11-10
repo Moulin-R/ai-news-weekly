@@ -2,321 +2,161 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AIニュース週報 ｜ 2026.11.10号</title>
-<link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="icon" type="image/png" href="../apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="AIニュース週報">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIニュース週報 ｜ 2026年11月10日号</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --paper:#f3efe4;
-    --ink:#0a0a0a;
-    --yellow:#ffe14a;
-    --red:#ff3b2f;
-    --blue:#1f4dff;
-    --white:#ffffff;
-    --bw:4px;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-  html,body{background:var(--paper);color:var(--ink);font-family:'Noto Sans JP',sans-serif;overflow-x:hidden;min-height:100vh;}
-  body{
-    background-image:
-      linear-gradient(rgba(0,0,0,.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,0,0,.06) 1px, transparent 1px);
-    background-size:32px 32px;
-    display:flex;flex-direction:column;
-  }
-
-  /* ticker */
-  .ticker{
-    background:var(--ink);color:var(--yellow);
-    font-family:'Space Mono',monospace;font-size:12px;font-weight:700;letter-spacing:.08em;
-    border-bottom:var(--bw) solid var(--ink);overflow:hidden;white-space:nowrap;padding:8px 0;
-  }
-  .ticker-track{display:inline-block;padding-left:100%;animation:tick 48s linear infinite;}
-  .ticker-track span{margin-right:48px;}
-  .ticker-track span::before{content:"■ ";color:var(--red);}
-  @keyframes tick{to{transform:translateX(-100%);}}
-
-  .wrap{width:100%;max-width:880px;margin:0 auto;padding:22px 16px 40px;flex:1;}
-
-  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;opacity:0;animation:rise .6s .05s cubic-bezier(.2,.8,.2,1) forwards;}
-  .back{
-    font-family:'Space Mono',monospace;font-weight:700;font-size:12px;text-decoration:none;color:var(--ink);
-    border:3px solid var(--ink);background:var(--white);padding:6px 12px;box-shadow:4px 4px 0 var(--ink);
-    transition:transform .15s, box-shadow .15s;
-  }
-  .back:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink);}
-  .issue{font-family:'Space Mono',monospace;font-size:12px;font-weight:700;background:var(--yellow);border:3px solid var(--ink);padding:6px 12px;}
-
-  h1{
-    font-family:'Bebas Neue',sans-serif;font-weight:400;line-height:.9;
-    font-size:clamp(52px,13vw,112px);letter-spacing:.01em;
-    opacity:0;animation:rise .7s .15s cubic-bezier(.2,.8,.2,1) forwards;
-  }
-  h1 .jp{display:block;font-family:'Noto Sans JP',sans-serif;font-weight:900;font-size:clamp(20px,4.6vw,34px);letter-spacing:.02em;margin-top:8px;}
-  h1 mark{background:var(--red);color:var(--white);padding:0 .12em;}
-  .period{
-    margin:14px 0 22px;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;
-    opacity:0;animation:rise .7s .25s cubic-bezier(.2,.8,.2,1) forwards;
-  }
-
-  /* progress */
-  .progress{
-    height:16px;border:var(--bw) solid var(--ink);background:var(--white);margin-bottom:18px;position:relative;
-    opacity:0;animation:rise .7s .3s cubic-bezier(.2,.8,.2,1) forwards;
-  }
-  .progress-bar{height:100%;width:0;background:var(--blue);transition:width .5s cubic-bezier(.2,.8,.2,1);}
-
-  /* slider */
-  .viewport{overflow:hidden;border:var(--bw) solid var(--ink);background:var(--white);box-shadow:10px 10px 0 var(--ink);
-    opacity:0;animation:rise .8s .4s cubic-bezier(.2,.8,.2,1) forwards;touch-action:pan-y;}
-  .track{display:flex;transition:transform .6s cubic-bezier(.77,0,.18,1);will-change:transform;}
-  .slide{min-width:100%;padding:0;}
-  .card{display:flex;flex-direction:column;min-height:480px;}
-  .card-head{display:flex;align-items:stretch;border-bottom:var(--bw) solid var(--ink);}
-  .num{
-    font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:1;padding:8px 18px;
-    background:var(--c,var(--yellow));border-right:var(--bw) solid var(--ink);min-width:96px;text-align:center;color:var(--ink);
-  }
-  .tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 14px;flex:1;}
-  .tag{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;border:2px solid var(--ink);padding:3px 9px;background:var(--paper);}
-  .tag.co{background:var(--ink);color:var(--yellow);}
-  .card-body{padding:22px 22px 18px;flex:1;display:flex;flex-direction:column;}
-  .card h2{font-family:'Noto Sans JP',sans-serif;font-weight:900;font-size:clamp(21px,4.4vw,32px);line-height:1.35;margin-bottom:16px;}
-  .card h2 em{font-style:normal;background:linear-gradient(transparent 58%, var(--yellow) 58%);}
-  .card p{font-size:15.5px;line-height:1.95;font-weight:500;}
-  .meta{
-    margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-between;align-items:center;
-    font-family:'Space Mono',monospace;font-size:12px;font-weight:700;
-  }
-  .meta a{color:var(--blue);text-decoration:none;border-bottom:3px solid var(--blue);transition:background .15s,color .15s;}
-  .meta a:hover{background:var(--blue);color:var(--white);}
-  .heat{letter-spacing:.1em;font-size:14px;white-space:nowrap;}
-  .heat small{font-family:'Space Mono',monospace;font-size:11px;margin-left:6px;}
-  .note{font-family:'Space Mono',monospace;font-size:11px;font-weight:400;color:#444;margin-top:10px;}
-
-  /* animate in active slide */
-  .slide .card-body > *{opacity:0;transform:translateY(12px);}
-  .slide.active .card-body > *{animation:rise .6s cubic-bezier(.2,.8,.2,1) forwards;}
-  .slide.active .card-body > *:nth-child(1){animation-delay:.15s;}
-  .slide.active .card-body > *:nth-child(2){animation-delay:.25s;}
-  .slide.active .card-body > *:nth-child(3){animation-delay:.35s;}
-  .slide.active .card-body > *:nth-child(4){animation-delay:.45s;}
-  @keyframes rise{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
-
-  /* nav */
-  .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px;
-    opacity:0;animation:rise .8s .55s cubic-bezier(.2,.8,.2,1) forwards;}
-  .btn{
-    width:64px;height:56px;border:var(--bw) solid var(--ink);background:var(--yellow);font-family:'Bebas Neue',sans-serif;font-size:30px;
-    cursor:pointer;box-shadow:6px 6px 0 var(--ink);transition:transform .12s, box-shadow .12s, background .12s;color:var(--ink);
-  }
-  .btn:hover{background:var(--red);color:var(--white);}
-  .btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink);}
-  .btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:6px 6px 0 var(--ink);}
-  .dots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;flex:1;}
-  .dot{width:20px;height:20px;border:3px solid var(--ink);background:var(--white);cursor:pointer;transition:background .2s, transform .2s;}
-  .dot:hover{transform:translateY(-3px);}
-  .dot.on{background:var(--ink);}
-  .counter{text-align:center;margin-top:20px;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;}
-  .hint{margin-top:6px;text-align:center;font-family:'Space Mono',monospace;font-size:11px;color:#555;}
-
-  footer{border-top:var(--bw) solid var(--ink);background:var(--ink);color:var(--paper);padding:14px 16px;text-align:center;font-size:11px;line-height:1.7;}
-
-  @media (max-width:520px){
-    .num{font-size:48px;min-width:72px;padding:8px 10px;}
-    .card-body{padding:16px 14px 14px;}
-    .card p{font-size:14.5px;line-height:1.85;}
-    .card{min-height:520px;}
-    .btn{width:52px;height:48px;font-size:24px;}
-    .dot{width:16px;height:16px;}
-    .viewport{box-shadow:6px 6px 0 var(--ink);}
-  }
-  @media (prefers-reduced-motion:reduce){
-    *{animation-duration:.01ms !important;animation-delay:0s !important;transition-duration:.01ms !important;}
-  }
+:root{--paper:#f4efe3;--paper2:#ebe4d3;--ink:#1c1a17;--soft:#5b554b;--rule:#1c1a17;--red:#b3261e}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100vh;background:var(--paper);overflow-x:hidden}
+body{color:var(--ink);font-family:"Noto Sans JP",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;
+  background-image:repeating-linear-gradient(0deg,rgba(28,26,23,.025) 0 1px,transparent 1px 4px)}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 48px}
+.mast{text-align:center;border-top:4px double var(--rule);border-bottom:4px double var(--rule);padding:14px 0 12px;opacity:0;animation:fade .7s ease forwards}
+.mast .kicker{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--red)}
+.mast h1{font-family:"Playfair Display","Noto Serif JP",serif;font-weight:900;font-size:clamp(30px,8vw,56px);line-height:1.1;letter-spacing:.01em;margin:4px 0 2px}
+.mast .jp{font-family:"Noto Serif JP",serif;font-weight:700;font-size:14px;letter-spacing:.3em}
+.dateline{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-family:"Space Mono",monospace;font-size:11px;padding:7px 2px;border-bottom:1px solid var(--rule);opacity:0;animation:fade .7s .15s ease forwards}
+.ticker-wrap{height:40px;overflow:hidden;background:var(--ink);color:var(--paper);margin:14px 0 18px;opacity:0;animation:fade .7s .3s ease forwards}
+.ticker-track{display:flex;align-items:center;height:40px;width:max-content;white-space:nowrap;animation:tick 60s linear infinite}
+.ticker-track span{flex:0 0 auto;padding:0 22px;font-size:13px;font-weight:500}
+@keyframes tick{to{transform:translateX(-50%)}}
+.progress{height:4px;background:var(--paper2);border:1px solid var(--rule);margin-bottom:14px}
+.progress i{display:block;height:100%;width:12.5%;background:var(--red);transition:width .45s cubic-bezier(.65,0,.35,1)}
+.stage{opacity:0;animation:fade .7s .45s ease forwards}
+.cards{display:grid}
+.card{grid-area:1/1;background:#fbf8f0;border:1px solid var(--rule);box-shadow:6px 6px 0 var(--ink);padding:24px 26px 20px;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:translateX(28px);transition:opacity .45s cubic-bezier(.65,0,.35,1),transform .45s cubic-bezier(.65,0,.35,1),visibility 0s .45s}
+.card.active{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.card.prev{transform:translateX(-28px)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.tag{font-size:11px;font-weight:700;letter-spacing:.08em;border:1px solid var(--ink);padding:2px 10px;background:var(--paper2)}
+.heat{font-size:13px;letter-spacing:1px}
+.no{font-family:"Space Mono",monospace;font-size:12px;color:var(--red);font-weight:700;margin-top:12px}
+.no i{color:var(--soft);font-style:normal;font-weight:400}
+.card h2{font-family:"Noto Serif JP",serif;font-weight:900;font-size:clamp(19px,4.6vw,27px);line-height:1.45;margin:6px 0 12px;overflow-wrap:anywhere}
+.summary{font-size:14.5px;line-height:1.95;color:#2c2925;text-align:justify;flex-grow:1}
+.summary::first-letter{font-family:"Noto Serif JP",serif;font-weight:900;font-size:2.1em;float:left;line-height:1;padding:4px 6px 0 0;color:var(--red)}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:10px;border-top:1px dashed var(--rule);font-family:"Space Mono","Noto Sans JP",monospace;font-size:11px;color:var(--soft)}
+.controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:24px}
+.nav-btn{width:46px;height:46px;border:1px solid var(--ink);background:#fbf8f0;color:var(--ink);font-size:18px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease,background .15s ease;font-family:inherit}
+.nav-btn:hover{background:var(--ink);color:var(--paper)}
+.nav-btn:active{transform:translate(3px,3px);box-shadow:none}
+.dots{display:flex;gap:8px;align-items:center}
+.dot{width:9px;height:9px;border:1px solid var(--ink);background:transparent;cursor:pointer;padding:0;transition:all .25s ease}
+.dot.active{background:var(--red);border-color:var(--red);width:20px}
+.counter{text-align:center;margin-top:12px;font-family:"Space Mono",monospace;font-size:12px;letter-spacing:.15em;color:var(--soft)}
+.foot{margin-top:28px;padding-top:12px;border-top:4px double var(--rule);font-size:11px;color:var(--soft);text-align:center;line-height:1.8}
+@keyframes fade{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (max-width:480px){.card{padding:18px 16px 16px;box-shadow:4px 4px 0 var(--ink)}.summary{font-size:14px;line-height:1.85}.controls{gap:10px}.dots{gap:6px}.ticker-track span{font-size:12px;padding:0 16px}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}.card{transition:none}}
+.back-btn{display:inline-block;margin:16px 0 0 16px;padding:7px 14px;border:1px solid var(--ink);background:#fbf8f0;color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-size:13px;font-weight:700;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.back-btn:hover,.back-btn:focus-visible{background:var(--ink);color:var(--paper);outline:none}
+.back-btn:active{transform:translate(3px,3px);box-shadow:none}
+.wrap{padding-top:18px}
 </style>
 </head>
 <body>
-
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track">
-    <span>Claude Fable 5.2 / Mythos 5.2 公開</span>
-    <span>Anthropic 11月19〜20日上場を目指すと報道</span>
-    <span>GPT-6 Cyber 限定提供</span>
-    <span>ChatGPT Images 2.6 GIF対応</span>
-    <span>Gemini Omni 1.2 Flash 一般提供</span>
-    <span>NVIDIA株が約9%下落と報道</span>
-    <span>Meta Muse「Spaces」</span>
-    <span>PFN PLaMo 3 Translate 公開</span>
-  </div>
-</div>
-
+<a class="back-btn" href="../index.html" aria-label="アーカイブ一覧へ戻る">← 一覧へ戻る</a>
 <div class="wrap">
-  <div class="top">
-    <a class="back" href="../index.html">← ARCHIVE</a>
-    <div class="issue">ISSUE 2026.11.10</div>
-  </div>
-
-  <h1>WEEKLY <mark>AI</mark> NEWS<span class="jp">AIニュース週報</span></h1>
-  <div class="period">2026年11月4日 〜 11月10日 ｜ 全8件</div>
-
-  <div class="progress" aria-hidden="true"><div class="progress-bar" id="bar"></div></div>
-
-  <div class="viewport" id="viewport">
-    <div class="track" id="track"></div>
-  </div>
-
-  <div class="nav">
-    <button class="btn" id="prev" aria-label="前へ">◀</button>
-    <div class="dots" id="dots" role="tablist"></div>
-    <button class="btn" id="next" aria-label="次へ">▶</button>
-  </div>
-  <div class="counter" id="counter"></div>
-  <div class="hint">← → キー / スワイプでも操作できます</div>
+  <header class="mast">
+    <div class="kicker">WEEKLY EDITION</div>
+    <h1>The AI Weekly</h1>
+    <div class="jp">AIニュース週報</div>
+  </header>
+  <div class="dateline"><span>2026年11月3日 〜 11月10日</span><span>全8件</span><span>Vol. 2026-11-10</span></div>
+  <div class="ticker-wrap"><div class="ticker-track"><span>01｜Claude Fable 5.2 公開</span><span>02｜GPT-6 Cyber 限定提供</span><span>03｜米中間選挙後にAI株急落</span><span>04｜Anthropic 売上12倍超も営業赤字</span><span>05｜ChatGPT Images 2.6 GIF対応</span><span>06｜Gemini Omni 1.2 Flash 発表</span><span>07｜METR「開発ペースは約2倍」</span><span>08｜PFN PLaMo 3 Translate 公開</span><span>01｜Claude Fable 5.2 公開</span><span>02｜GPT-6 Cyber 限定提供</span><span>03｜米中間選挙後にAI株急落</span><span>04｜Anthropic 売上12倍超も営業赤字</span><span>05｜ChatGPT Images 2.6 GIF対応</span><span>06｜Gemini Omni 1.2 Flash 発表</span><span>07｜METR「開発ペースは約2倍」</span><span>08｜PFN PLaMo 3 Translate 公開</span></div></div>
+  <main class="stage" id="stage">
+    <div class="progress"><i id="bar"></i></div>
+    <div class="cards" id="cards">
+    <article class="card active" aria-label="ニュース1">
+      <div class="card-top"><span class="tag">Anthropic｜新モデル</span><span class="heat" aria-label="熱度5">🔥🔥🔥🔥🔥</span></div>
+      <div class="no">No.01 <i>/ 08</i></div>
+      <h2>Anthropic、新モデル「Claude Fable 5.2」を公開　高性能ぶりが話題に</h2>
+      <p class="summary">Anthropicが新しいAIモデル「Claude Fable 5.2」を公開したと報じられている。Opusの上位に位置づけられる新しいクラスのモデルで、一般向けに提供される中では同社で最も高性能とされる。同じ基盤を持つ「Mythos 5.2」は、安全対策の一部を外した形で承認済みの組織に限って提供される。国内メディアでも実用例の水準の高さが取り上げられており、年末に向けて各社の開発競争がさらに激しくなりそうだ。</p>
+      <div class="meta"><span>出典：ギズモード・ジャパン ほか</span><span>2026.11</span></div>
+    </article>
+    <article class="card" aria-label="ニュース2">
+      <div class="card-top"><span class="tag">OpenAI｜セキュリティ</span><span class="heat" aria-label="熱度5">🔥🔥🔥🔥🔥</span></div>
+      <div class="no">No.02 <i>/ 08</i></div>
+      <h2>OpenAI、サイバー特化の「GPT-6 Cyber」を審査済み組織に限定提供</h2>
+      <p class="summary">OpenAIは11月5日、サイバーセキュリティに特化した「GPT-6 Cyber」を発表した。自社の安全性枠組みでサイバー分野のリスクが最高水準の「Critical」と評価され、利用は審査を通過した一部の顧客に限られる。事前の検証ではLinuxカーネルの脆弱性1,724件を再現し、うち948件で権限昇格の実証と修正案まで作成したという。Firefoxでも未知の重大な不具合81件を発見したとされ、防御側での活用が注目される。</p>
+      <div class="meta"><span>出典：OpenAI／Ledge.ai</span><span>2026.11.05</span></div>
+    </article>
+    <article class="card" aria-label="ニュース3">
+      <div class="card-top"><span class="tag">市場｜規制</span><span class="heat" aria-label="熱度5">🔥🔥🔥🔥🔥</span></div>
+      <div class="no">No.03 <i>/ 08</i></div>
+      <h2>米中間選挙後にAI関連株が急落　NVIDIAは約9.3%安、データセンター規制に警戒</h2>
+      <p class="summary">11月3日の米中間選挙で民主党が勝利したことを受け、データセンター建設への規制が強まるとの見方からAI・半導体株が売られた。5日の米市場ではNVIDIAが約9.3%、ナスダック総合指数が約5.5%下落したと報じられている。選挙当日に各地で行われた住民投票では、データセンター関連の41件のうち40件で建設に否定的な結果となった。電力や地域負担をめぐる世論が、AIインフラ投資の前提を揺さぶり始めている。</p>
+      <div class="meta"><span>出典：株探ニュース／CNBC</span><span>2026.11.10</span></div>
+    </article>
+    <article class="card" aria-label="ニュース4">
+      <div class="card-top"><span class="tag">Anthropic｜IPO</span><span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span></div>
+      <div class="no">No.04 <i>/ 08</i></div>
+      <h2>Anthropic、売上12倍超も営業赤字　IPOは規模縮小の観測、説明会が始動か</h2>
+      <p class="summary">上場準備中のAnthropicは修正した届出書で、売上高が前年同期の12倍超に伸びた一方で営業赤字であること、約8,954億ドルに上るインフラ支出の約束を開示した。AI株急落を受け、当初1兆5,000億〜2兆ドルとされた評価額は1兆3,000億〜1兆4,000億ドル、調達額は約1,000億ドルから約700億ドルに縮小する可能性が伝えられている。投資家向け説明会は10日に始まるとみられ、延期の懸念も指摘される。</p>
+      <div class="meta"><span>出典：Ledge.ai／株探ニュース</span><span>2026.11.10</span></div>
+    </article>
+    <article class="card" aria-label="ニュース5">
+      <div class="card-top"><span class="tag">OpenAI｜画像生成</span><span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span></div>
+      <div class="no">No.05 <i>/ 08</i></div>
+      <h2>「ChatGPT Images 2.6」登場　GIFアニメ生成に対応、速度は約5割向上</h2>
+      <p class="summary">OpenAIは11月4日、画像生成・編集モデル「ChatGPT Images 2.6」を発表した。生成速度が従来より約50%速くなり、静止画からGIFアニメーションを作れるようになったほか、編集を重ねても絵柄が崩れにくくなったとされる。参照画像を別のチャットで再利用する機能も加わった。API向けには速度重視の「Flare」と品質重視の「Sunburst」の2種類を用意。GIF生成は順次展開される。</p>
+      <div class="meta"><span>出典：Ledge.ai ほか</span><span>2026.11.06</span></div>
+    </article>
+    <article class="card" aria-label="ニュース6">
+      <div class="card-top"><span class="tag">Google｜動画生成</span><span class="heat" aria-label="熱度3">🔥🔥🔥</span></div>
+      <div class="no">No.06 <i>/ 08</i></div>
+      <h2>Google「Gemini Omni 1.2 Flash」発表　動画は最長15秒に、API価格は3割下げ</h2>
+      <p class="summary">Googleは11月5日、動画生成に対応する「Gemini Omni 1.2 Flash」を発表した。生成できる動画が最長10秒から15秒に延び、3〜15秒の間で1秒刻みに長さを指定できる。参照画像の再現性や、会話しながら修正する機能も強化された。API経由の720p動画は前世代より30%安い1秒あたり0.07ドルで、15秒なら約1ドルの計算になると伝えられている。短尺のSNS動画づくりのハードルがまた一段下がりそうだ。</p>
+      <div class="meta"><span>出典：tech-noisy ほか週次まとめ</span><span>2026.11.05</span></div>
+    </article>
+    <article class="card" aria-label="ニュース7">
+      <div class="card-top"><span class="tag">研究｜安全性</span><span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span></div>
+      <div class="no">No.07 <i>/ 08</i></div>
+      <h2>評価機関METR「AnthropicのAI開発ペースは約2倍に」　AI自身が研究を加速</h2>
+      <p class="summary">AIの安全性を評価する非営利組織METRは11月5日、Anthropicの社内に約11週間入って調べた結果を公表した。同社のAIの能力向上は2025年10月以前の約2倍のペースで進んでおり、その加速の約8割は計算資源の増加ではなく、AIが開発作業を手伝っていることによると分析している。Anthropicが根拠の多くを非公開とした点も指摘された。AIがAIを改良する段階に入りつつあることを示す報告として注目を集めている。</p>
+      <div class="meta"><span>出典：METR</span><span>2026.11.05</span></div>
+    </article>
+    <article class="card" aria-label="ニュース8">
+      <div class="card-top"><span class="tag">日本｜活用事例</span><span class="heat" aria-label="熱度3">🔥🔥🔥</span></div>
+      <div class="no">No.08 <i>/ 08</i></div>
+      <h2>PFN、翻訳AI「PLaMo 3 Translate」の重みを公開　53言語対応、スマホでも動作</h2>
+      <p class="summary">Preferred Networks（PFN）は、翻訳に特化したAIモデル「PLaMo 3 Translate」の重み（学習済みデータ）を公開した。53言語に対応し、最も小さいモデルはスマートフォン上でネット接続なしに翻訳できるという。国内ではこのほか、フジテレビが実写ドラマに生成AIを活用する専門組織を設け、イオンが物流拠点でロボットによる仕分けと積み付けの自動化を本稼働させるなど、現場での活用事例が相次いだ。</p>
+      <div class="meta"><span>出典：Ledge.ai</span><span>2026.11.08</span></div>
+    </article>
+    </div>
+    <div class="controls">
+      <button class="nav-btn" id="prev" aria-label="前のニュース">←</button>
+      <div class="dots" id="dots"></div>
+      <button class="nav-btn" id="next" aria-label="次のニュース">→</button>
+    </div>
+    <div class="counter" id="counter">01 / 08</div>
+  </main>
+  <div class="foot">※本紙は公開報道をもとにした要約です。数値や日付は各出典の発表時点のもので、詳細は出典元をご確認ください。<br>Moulin-R</div>
 </div>
-
-<footer>
-  本レポートは公開報道・各種まとめ記事をもとにした要約です。数値・日付は報道ベースで、一次発表と異なる場合があります。
-</footer>
-
 <script>
 (function(){
-  var NEWS = [
-    {
-      c:'var(--red)', co:'Anthropic', tag:'新モデル', date:'2026.11.09', heat:5,
-      title:'Anthropicが<em>Claude Fable 5.2とMythos 5.2</em>を公開、価格は20%引き下げ',
-      body:'同一基盤の2バージョンで、Fable 5.2はサイバー・生命科学向けの安全分類器を備えて一般提供、Mythos 5.2は制限のない版として審査済みの組織のみが対象。100万トークンあたりの料金は入力$8／出力$40とFable 5.1の$10／$50から下がった。Anthropic発表のFrontierSWE v2は69.9%（Fable 5.1は56.3%）。',
-      src:'Quantslant', url:'https://quantslant.com/claude-fable-5-2-mythos-5-2-released/',
-      note:'※ベンチマークはAnthropic自身の発表値。'
-    },
-    {
-      c:'var(--yellow)', co:'Anthropic', tag:'IPO・市場', date:'2026.11.09', heat:5,
-      title:'Anthropic、<em>11月19〜20日の上場</em>を目指すと報道。評価額1.5兆ドルに投資家が難色',
-      body:'WSJの報道として、Anthropicは今週主要投資家と面談し、来週の木曜か金曜（11月19日または20日）にNasdaq（銘柄コードANT）で取引開始を目指していると伝えられた。投資家は1.5兆ドルの評価額に難色を示し、市場の変動の中でも計画は進める見通しという。目論見書には約8,954億ドルの計算資源関連コミットメントが含まれるとされる。',
-      src:'RuntimeWire（WSJ報道を引用）', url:'https://runtimewire.com/article/anthropic-pushes-ahead-november-ipo-valuation-pushback',
-      note:'※関係者の話に基づく報道で、正式発表ではない。'
-    },
-    {
-      c:'var(--blue)', co:'OpenAI', tag:'セキュリティ', date:'2026.11.05', heat:4,
-      title:'OpenAI、脆弱性特化の<em>GPT-6 Cyber</em>を限定提供',
-      body:'脆弱性の発見・検証・修正支援に特化したモデルで、一般向けではなく承認制プログラム「Daybreak Red」の選ばれた顧客から段階提供される。ExploitGymで48.5%（前世代32.1%）、Firefoxで未知の高深刻度脆弱性81件を発見したとOpenAIは説明。Preparedness Frameworkでは最上位の「Critical」に分類された。API料金は入力$20／出力$100（100万トークン）。',
-      src:'note（次六祐輝氏）', url:'https://note.com/jirotalk/n/n0bb378d039bd?hl=en',
-      note:'※個人ブログの解説による。数値はOpenAIの自己評価。'
-    },
-    {
-      c:'var(--yellow)', co:'OpenAI', tag:'画像生成', date:'2026.11.04', heat:4,
-      title:'<em>ChatGPT Images 2.6</em>が登場、GIFアニメの生成に対応',
-      body:'ChatGPTとCodexの全ユーザーに展開。プロンプトや画像からGIFを作れ、速度調整やフレーム単位の編集もできる。人物やキャラクターの参照画像を保存して再利用する機能も追加。APIには速度重視の「GPT-Image-2.6 Flare」（最短約6秒）と、品質と編集の一貫性を重視した「Sunburst」の2モデルが登場した。OpenAIによると全体で50%高速化し、週の生成枚数は40億枚超。',
-      src:'AI Weekly', url:'https://aiweekly.co/alerts/openai-ships-chatgpt-images-26-with-gifs-and-faster-api-models',
-      note:'※速度・枚数はOpenAIの発表値。FlareとSunburstの料金は未公表。'
-    },
-    {
-      c:'var(--red)', co:'Google', tag:'動画生成', date:'2026.11.05', heat:3,
-      title:'Google、動画生成の<em>Gemini Omni 1.2 Flash</em>を一般提供',
-      body:'最大動画長が10秒から15秒に延び、3〜15秒を1秒単位で指定できる。参照画像の人物・服装・商品の一貫性が改善され、会話しながら動画を修正することも可能。API（720p）の料金は前世代比約30%減の1秒あたり0.07ドルで、15秒なら1本約1.05ドルの計算。Googleアカウントでは月3本まで15秒動画を無料生成できると案内されている。',
-      src:'C-BA AI-memo', url:'https://ai.cbagames.jp/2026/11/09/ai-weekly-news-2026-11-09/',
-      note:'※まとめ記事により機能説明に差があり、詳細はGoogle公式の確認を推奨。'
-    },
-    {
-      c:'var(--blue)', co:'NVIDIA / 市場', tag:'株式市場', date:'2026.11.05', heat:4,
-      title:'AI関連株が急落、<em>NVIDIAは約9.3%安</em>と報じられる',
-      body:'11月5日の米株式市場で、NVIDIA株は約9.3%、NASDAQ総合指数は約5.5%下落したと伝えられた。背景には11月3日の米中間選挙後に高まったAI規制への懸念があるとされ、AI設備投資の採算性や成長期待、金利見通しなども重なったとの見方が紹介されている。ただし具体的な新規制の施行が確認されたわけではない。',
-      src:'C-BA AI-memo', url:'https://ai.cbagames.jp/2026/11/09/ai-weekly-news-2026-11-09/',
-      note:'※二次情報。投資判断は各自の責任でお願いします。'
-    },
-    {
-      c:'var(--yellow)', co:'Meta', tag:'エージェント', date:'2026.11.05', heat:3,
-      title:'Meta「Muse」に<em>Spaces</em>、音声対話とアバターも',
-      body:'パーソナルAIエージェント「Muse」に、自然言語で専用のツールや画面を作れる「Spaces」が加わった。たとえば「毎日の予定を整理するツール」を話しかけて作り、その後も会話で調整してサイドバーやタブに固定できる。同日、音声での対話とアバター機能も発表された。Spacesは、Museが提供されている地域で使えるとされる。',
-      src:'C-BA AI-memo', url:'https://ai.cbagames.jp/2026/11/09/ai-weekly-news-2026-11-09/',
-      note:'※日本での提供状況は各自ご確認ください。'
-    },
-    {
-      c:'var(--red)', co:'Preferred Networks', tag:'日本発', date:'2026.11.05', heat:3,
-      title:'PFN、翻訳特化の<em>PLaMo 3 Translate</em>をオープンウェイトで公開',
-      body:'0.8B・2B・8B・31Bの4サイズがあり、スマホやノートPCでのオンデバイス実行に対応。日本語・英語を含む53言語間の翻訳ができ、Hugging Faceから入手できる。「PLaMoコミュニティライセンス」により、直近事業年度の収入が10億円以下なら事前登録で商用利用も可能。PFNは、最小モデルでもGoogleのTranslateGemmaなどを上回ったとしている。',
-      src:'CANTABILE', url:'https://cantabile.alhinc.jp/culture/12546/',
-      note:'※性能比較はPFNの発表による。'
-    }
-  ];
-
-  var track = document.getElementById('track');
-  var dotsEl = document.getElementById('dots');
-  var bar = document.getElementById('bar');
-  var counter = document.getElementById('counter');
-  var prev = document.getElementById('prev');
-  var next = document.getElementById('next');
-  var viewport = document.getElementById('viewport');
-  var idx = 0, total = NEWS.length;
-
-  function pad(n){ return (n<10?'0':'')+n; }
-  function fires(n){ var s=''; for(var i=0;i<5;i++){ s += i<n ? '🔥' : '·'; } return s; }
-
-  NEWS.forEach(function(n,i){
-    var s = document.createElement('div');
-    s.className = 'slide';
-    s.innerHTML =
-      '<article class="card">' +
-        '<div class="card-head">' +
-          '<div class="num" style="--c:'+n.c+'">'+pad(i+1)+'</div>' +
-          '<div class="tags"><span class="tag co">'+n.co+'</span><span class="tag">'+n.tag+'</span></div>' +
-        '</div>' +
-        '<div class="card-body">' +
-          '<h2>'+n.title+'</h2>' +
-          '<p>'+n.body+'</p>' +
-          '<div><div class="meta">' +
-            '<span>'+n.date+' ｜ <a href="'+n.url+'" target="_blank" rel="noopener">'+n.src+' ↗</a></span>' +
-            '<span class="heat" title="熱度">'+fires(n.heat)+'<small>HEAT '+n.heat+'/5</small></span>' +
-          '</div><div class="note">'+n.note+'</div></div>' +
-        '</div>' +
-      '</article>';
-    track.appendChild(s);
-
-    var d = document.createElement('button');
-    d.className = 'dot';
-    d.setAttribute('aria-label', (i+1)+'件目へ');
-    d.addEventListener('click', function(){ go(i); });
-    dotsEl.appendChild(d);
-  });
-
-  var slides = track.children, dots = dotsEl.children;
-
-  function go(i){
-    idx = Math.max(0, Math.min(total-1, i));
-    track.style.transform = 'translateX(' + (-idx*100) + '%)';
-    for(var k=0;k<slides.length;k++){
-      slides[k].classList.toggle('active', k===idx);
-      dots[k].classList.toggle('on', k===idx);
-    }
-    bar.style.width = ((idx+1)/total*100) + '%';
-    counter.textContent = pad(idx+1) + ' / ' + pad(total);
-    prev.disabled = idx===0;
-    next.disabled = idx===total-1;
+  var cards=document.querySelectorAll('.card'),total=cards.length,cur=0;
+  var dotsWrap=document.getElementById('dots'),bar=document.getElementById('bar'),counter=document.getElementById('counter');
+  for(var i=0;i<total;i++){(function(i){var d=document.createElement('button');d.className='dot';d.setAttribute('aria-label',(i+1)+'件目へ');d.addEventListener('click',function(){go(i)});dotsWrap.appendChild(d)})(i)}
+  var dots=dotsWrap.querySelectorAll('.dot');
+  function pad(n){return String(n).padStart(2,'0')}
+  function render(){
+    cards.forEach(function(c,i){c.classList.remove('active','prev');if(i===cur)c.classList.add('active');else if(i<cur)c.classList.add('prev')});
+    dots.forEach(function(d,i){d.classList.toggle('active',i===cur)});
+    bar.style.width=((cur+1)/total*100)+'%';
+    counter.textContent=pad(cur+1)+' / '+pad(total);
   }
-
-  prev.addEventListener('click', function(){ go(idx-1); });
-  next.addEventListener('click', function(){ go(idx+1); });
-  document.addEventListener('keydown', function(e){
-    if(e.key==='ArrowLeft') go(idx-1);
-    else if(e.key==='ArrowRight') go(idx+1);
-  });
-
-  // swipe
-  var sx=0, sy=0, tracking=false;
-  viewport.addEventListener('touchstart', function(e){
-    var t=e.changedTouches[0]; sx=t.clientX; sy=t.clientY; tracking=true;
-  }, {passive:true});
-  viewport.addEventListener('touchend', function(e){
-    if(!tracking) return; tracking=false;
-    var t=e.changedTouches[0], dx=t.clientX-sx, dy=t.clientY-sy;
-    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)*1.3){ go(dx<0 ? idx+1 : idx-1); }
-  }, {passive:true});
-
-  go(0);
+  function go(i){cur=(i+total)%total;render()}
+  document.getElementById('next').addEventListener('click',function(){go(cur+1)});
+  document.getElementById('prev').addEventListener('click',function(){go(cur-1)});
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+  var sx=0,stage=document.getElementById('stage');
+  stage.addEventListener('touchstart',function(e){sx=e.changedTouches[0].screenX},{passive:true});
+  stage.addEventListener('touchend',function(e){var dx=e.changedTouches[0].screenX-sx;if(dx>50)go(cur-1);if(dx<-50)go(cur+1)},{passive:true});
+  render();
 })();
 </script>
 </body>
