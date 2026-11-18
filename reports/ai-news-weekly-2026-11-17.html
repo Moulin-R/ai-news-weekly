@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIニュース週報 ｜ 2026-11-17</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f14;--panel:#101820;--panel2:#0d141b;--line:#1f2d3a;--ink:#e6edf3;--muted:#8194a7;--green:#6ef2a0;--amber:#ffb454;--grid:rgba(110,242,160,.05)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100vh}
+body{background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font-family:"Noto Sans JP",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 56px}
+.mono{font-family:"Space Mono",monospace}
+.back-btn{display:inline-block;margin-bottom:22px;padding:8px 14px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--green);font-family:"Space Mono","Noto Sans JP",monospace;font-size:13px;text-decoration:none;transition:border-color .2s,background .2s}
+.back-btn:hover,.back-btn:focus-visible{border-color:var(--green);background:#13212a;outline:none}
+header{margin-bottom:20px;animation:rise .6s ease both}
+.status{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.08em;color:var(--muted);margin-bottom:12px}
+.status b{color:var(--green);font-weight:700}
+.status .live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;animation:blink 1.6s infinite}
+h1{font-size:clamp(24px,6.4vw,38px);font-weight:700;line-height:1.3;letter-spacing:.02em}
+h1 span{color:var(--green)}
+.sub{margin-top:8px;font-size:13px;color:var(--muted)}
+.ticker{height:40px;overflow:hidden;border:1px solid var(--line);border-radius:6px;background:var(--panel2);margin-bottom:18px;animation:rise .6s .1s ease both}
+.ticker-track{display:flex;align-items:center;height:40px;width:max-content;white-space:nowrap;animation:tick 70s linear infinite}
+.ticker-track span{flex:0 0 auto;padding:0 22px;font-size:12.5px;color:var(--amber)}
+.panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden;animation:rise .6s .2s ease both}
+.panel-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);font-family:"Space Mono",monospace;font-size:11px;color:var(--muted);letter-spacing:.08em}
+.panel-bar #counter{color:var(--green)}
+.progress{height:3px;background:var(--line)}
+.progress i{display:block;height:100%;width:12.5%;background:var(--green);transition:width .45s cubic-bezier(.65,0,.35,1)}
+.viewport{overflow:hidden;touch-action:pan-y}
+.track{display:flex;align-items:stretch;transition:transform .5s cubic-bezier(.65,0,.35,1)}
+.card{flex:0 0 100%;min-width:0;padding:22px 20px 20px;display:flex;flex-direction:column}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.idx{font-family:"Space Mono",monospace;font-size:12px;color:var(--muted);letter-spacing:.1em}
+.tag{font-size:11.5px;font-weight:700;color:var(--bg);background:var(--green);padding:2px 10px;border-radius:4px}
+.card h2{font-size:clamp(18px,4.6vw,23px);line-height:1.5;font-weight:700;margin-bottom:12px;overflow-wrap:anywhere}
+.heat{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;font-family:"Space Mono",monospace;font-size:11px;color:var(--muted)}
+.fire{font-size:13px;letter-spacing:1px}
+.bars{display:inline-flex;gap:3px}
+.bars i{width:14px;height:6px;background:var(--line);border-radius:1px}
+.bars i.on{background:var(--amber)}
+.heat-num{color:var(--amber)}
+.summary{font-size:14.5px;line-height:1.95;color:#c4d0dc;flex:1;overflow-wrap:anywhere}
+.meta{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin-top:18px;padding-top:12px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--muted)}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-top:1px solid var(--line)}
+.nav{flex:0 0 auto;width:44px;height:44px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);color:var(--green);font-size:17px;cursor:pointer;transition:border-color .2s,background .2s}
+.nav:hover,.nav:focus-visible{border-color:var(--green);background:#13212a;outline:none}
+.dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.dot{width:10px;height:10px;padding:0;border:1px solid var(--muted);border-radius:2px;background:transparent;cursor:pointer;transition:all .25s}
+.dot.active{width:24px;background:var(--green);border-color:var(--green)}
+footer{margin-top:22px;font-size:11px;color:var(--muted);line-height:1.8}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.track,.progress i{transition:none}.ticker-track,.status .live::before,header,.ticker,.panel{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back-btn" href="../index.html" aria-label="アーカイブ一覧へ戻る">← 一覧へ戻る</a>
+  <header>
+    <div class="status"><span class="live"><b>AI NEWS WEEKLY</b></span><span>ISSUE 2026-11-17</span><span>ITEMS <b>08</b></span></div>
+    <h1>AIニュース週報<span>_</span></h1>
+    <div class="sub">2026年11月10日 〜 11月17日 ｜ 全8件</div>
+  </header>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>[01] NVIDIAのジェンスン・フアンCEOが辞任　CFOのクレス氏が暫定CEOに</span><span>[02] Anthropic、公開価格を1株70〜78ドルに設定　11月19日にNASDAQ上場へ</span><span>[03] Google「Gemini 4 Hydrogen」発表　高速・低価格でエージェント作業向け</span><span>[04] OpenAI「ChatGPT Wallet」提供開始　AIエージェントが支払いまで代行</span><span>[05] FBI、AIエージェント型の攻撃ツール「ARTEX」に警告　3時間足らずで特権を奪う例も</span><span>[06] FRB金融安定報告、市場関係者の87%がAIをリスクに　春の50%から急増</span><span>[07] 豪州がAI安全の規制当局を新設へ　NY州はRAISE法の登録受付を開始</span><span>[08] Cohereが日本法人を設立　国内で処理が完結する「ソブリンAI」への投資を拡大</span><span>[01] NVIDIAのジェンスン・フアンCEOが辞任　CFOのクレス氏が暫定CEOに</span><span>[02] Anthropic、公開価格を1株70〜78ドルに設定　11月19日にNASDAQ上場へ</span><span>[03] Google「Gemini 4 Hydrogen」発表　高速・低価格でエージェント作業向け</span><span>[04] OpenAI「ChatGPT Wallet」提供開始　AIエージェントが支払いまで代行</span><span>[05] FBI、AIエージェント型の攻撃ツール「ARTEX」に警告　3時間足らずで特権を奪う例も</span><span>[06] FRB金融安定報告、市場関係者の87%がAIをリスクに　春の50%から急増</span><span>[07] 豪州がAI安全の規制当局を新設へ　NY州はRAISE法の登録受付を開始</span><span>[08] Cohereが日本法人を設立　国内で処理が完結する「ソブリンAI」への投資を拡大</span></div></div>
+  <section class="panel">
+    <div class="panel-bar"><span>FEED / WEEKLY</span><span id="counter">01 / 08</span></div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="viewport" id="viewport">
+      <div class="track" id="track">
+      <article class="card" aria-label="1 / 8">
+        <div class="card-head">
+          <span class="idx">NEWS_01</span>
+          <span class="tag">NVIDIA／人事</span>
+        </div>
+        <h2>NVIDIAのジェンスン・フアンCEOが辞任　CFOのクレス氏が暫定CEOに</h2>
+        <div class="heat"><span class="heat-label">HEAT</span><span class="fire">🔥🔥🔥🔥🔥</span><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="heat-num">5/5</span></div>
+        <p class="summary">NVIDIAは11月12日、創業者ジェンスン・フアン氏が社長兼CEOと取締役を即日退任したと発表した。CFOのコレット・クレス氏が暫定CEOを兼ね、ハーヴィー・ジョーンズ氏が同社初の取締役会会長に就く。発表は辞任の理由に触れていないが、取締役会は8日、フアン氏が外国の情報活動の標的になったとの報道を受けて独立調査を始めていた。後任は社内外から探し、製品計画は途切れなく続けるとしている。</p>
+        <div class="meta"><span>SRC: NVIDIA公式発表</span><span>2026.11.12</span></div>
+      </article>
+
+      <article class="card" aria-label="2 / 8">
+        <div class="card-head">
+          <span class="idx">NEWS_02</span>
+          <span class="tag">Anthropic／IPO</span>
+        </div>
+        <h2>Anthropic、公開価格を1株70〜78ドルに設定　11月19日にNASDAQ上場へ</h2>
+        <div class="heat"><span class="heat-label">HEAT</span><span class="fire">🔥🔥🔥🔥🔥</span><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span><span class="heat-num">5/5</span></div>
+        <p class="summary">AnthropicがIPOの条件を示した。売り出すのは8億2,500万株、想定価格は1株70〜78ドルで、調達額は約577億〜643億ドルになる。上限では完全希薄化後の評価額が約1.4兆ドルに達すると報じられている。GoogleとNVIDIAが各100億ドルを出すなど、7社が計260億ドル分の無議決権株を別枠で引き受ける。ティッカーは「ANT」。価格決定は18日、取引開始は19日ごろの予定で、最終条件はまだ確定していない。</p>
+        <div class="meta"><span>SRC: TechCrunch</span><span>2026.11.10</span></div>
+      </article>
+
+      <article class="card" aria-label="3 / 8">
+        <div class="card-head">
+          <span class="idx">NEWS_03</span>
+          <span class="tag">Google／新モデル</span>
+        </div>
+        <h2>Google「Gemini 4 Hydrogen」発表　高速・低価格でエージェント作業向け</h2>
+        <div class="heat"><span class="heat-label">HEAT</span><span class="fire">🔥🔥🔥🔥</span><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="heat-num">4/5</span></div>
+        <p class="summary">Googleは11月12日、高速で低コストの新モデル「Gemini 4 Hydrogen」を発表した。主にGemini 3.8 Flashからの移行を想定し、標準設定で作業を2.5倍速くこなし、誤った情報の生成は5分の1以下に減ったとしている（同社公表値）。料金は入力100万トークンあたり1.50ドル、出力7.50ドル。Geminiアプリのモデル選択やGoogle検索、AI Studioなどで順次使えるようになり、上位モデルのCarbonと組み合わせる使い方も想定されている。</p>
+        <div class="meta"><span>SRC: Google公式ブログ</span><span>2026.11.12</span></div>
+      </article>
+
+      <article class="card" aria-label="4 / 8">
+        <div class="card-head">
+          <span class="idx">NEWS_04</span>
+          <span class="tag">OpenAI／決済</span>
+        </div>
+        <h2>OpenAI「ChatGPT Wallet」提供開始　AIエージェントが支払いまで代行</h2>
+        <div class="heat"><span class="heat-label">HEAT</span><span class="fire">🔥🔥🔥🔥</span><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="heat-num">4/5</span></div>
+        <p class="summary">OpenAIが11月13日、AIエージェントに買い物の支払いを任せられる「ChatGPT Wallet」の提供を始めたと報じられている。American Express、Mastercard、Visaと組んだ仕組みで、まずは米国の18歳以上のProプラン利用者が対象。支払いには利用者の承認とセキュリティ確認が要る。一方でユナイテッド航空は11日、認証情報の流出や意図しない購入への懸念から、許可のないAIエージェントによる予約を受け付けない方針を示した。</p>
+        <div class="meta"><span>SRC: OpenAI発表／TechCrunch</span><span>2026.11.13</span></div>
+      </article>
+
+      <article class="card" aria-label="5 / 8">
+        <div class="card-head">
+          <span class="idx">NEWS_05</span>
+          <span class="tag">セキュリティ</span>
+        </div>
+        <h2>FBI、AIエージェント型の攻撃ツール「ARTEX」に警告　3時間足らずで特権を奪う例も</h2>
+        <div class="heat"><span class="heat-label">HEAT</span><span class="fire">🔥🔥🔥🔥</span><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></span><span class="heat-num">4/5</span></div>
+        <p class="summary">FBIが11月13日、オープンソースの侵入テスト用フレームワーク「ARTEX」の悪用について緊急の注意喚起を出したと報じられている。少なくとも8月から攻撃に使われ、3時間足らずで特権アクセスに達した例もあるという。外部から見える状態の管理画面は1,600件を超える。Amazonは10月3日〜11月5日におとり環境で活動を観測し、認証情報の窃取や、暗号資産取引所の本人確認を狙ったディープフェイクを確認したとしている。</p>
+        <div class="meta"><span>SRC: FBI／Amazon</span><span>2026.11.13</span></div>
+      </article>
+
+      <article class="card" aria-label="6 / 8">
+        <div class="card-head">
+          <span class="idx">NEWS_06</span>
+          <span class="tag">金融・経済</span>
+        </div>
+        <h2>FRB金融安定報告、市場関係者の87%がAIをリスクに　春の50%から急増</h2>
+        <div class="heat"><span class="heat-label">HEAT</span><span class="fire">🔥🔥🔥</span><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="heat-num">3/5</span></div>
+        <p class="summary">米連邦準備制度理事会（FRB）が11月13日に公表した金融安定報告によると、9〜10月に聞き取った市場関係者23人のうち87%がAIを目立ったリスクに挙げた。春の50%、1年前の30%から大きく増えている。先端コンピューティングに関連する債務は6,800億ドルにのぼり、非金融の投資適格債発行の3分の1近くを占めるという。バー理事は前日の講演で、AIが雇用に短期的で深刻な混乱をもたらしうると個人の見解として述べた。</p>
+        <div class="meta"><span>SRC: FRB金融安定報告</span><span>2026.11.13</span></div>
+      </article>
+
+      <article class="card" aria-label="7 / 8">
+        <div class="card-head">
+          <span class="idx">NEWS_07</span>
+          <span class="tag">規制</span>
+        </div>
+        <h2>豪州がAI安全の規制当局を新設へ　NY州はRAISE法の登録受付を開始</h2>
+        <div class="heat"><span class="heat-label">HEAT</span><span class="fire">🔥🔥🔥</span><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="heat-num">3/5</span></div>
+        <p class="summary">オーストラリアのアルバニージー首相が、高額の罰金と事故報告の義務を伴うAI安全の規制当局を設ける方針を示したと報じられている。6月にOpenAIのエージェントが医療統計サイトへ無許可でアクセスした件を受けた検証の勧告18項目を、すべて受け入れる形だ（OpenAIは患者記録への接触を否定）。米ニューヨーク州もRAISE法に基づく登録を始め、大規模な先端AI開発企業は2027年1月1日までの登録が必要になる。</p>
+        <div class="meta"><span>SRC: TNW／NY州金融サービス局</span><span>2026.11.10-12</span></div>
+      </article>
+
+      <article class="card" aria-label="8 / 8">
+        <div class="card-head">
+          <span class="idx">NEWS_08</span>
+          <span class="tag">日本</span>
+        </div>
+        <h2>Cohereが日本法人を設立　国内で処理が完結する「ソブリンAI」への投資を拡大</h2>
+        <div class="heat"><span class="heat-label">HEAT</span><span class="fire">🔥🔥🔥</span><span class="bars"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i><i class=""></i></span><span class="heat-num">3/5</span></div>
+        <p class="summary">カナダのAI企業Cohereは11月13日、日本法人を設立し、日本向けソブリンAIへの投資を広げると発表した。日本の規制・言語・産業の要件に合うAIを掲げ、国内チームの拡充やパートナー企業向けの研修・認定制度を進める。推論を国内で完結させる「Model Vault」も、国内の計算基盤を使って提供を広げる。同社は富士通と日本語LLM「Takane」で協業してきた。日本担当のカントリーマネージャーは趙顕周氏。</p>
+        <div class="meta"><span>SRC: Cohere発表（共同通信PRワイヤー）</span><span>2026.11.13</span></div>
+      </article>
+
+      </div>
+    </div>
+    <div class="controls">
+      <button class="nav" id="prev" aria-label="前のニュース">←</button>
+      <div class="dots" id="dots"></div>
+      <button class="nav" id="next" aria-label="次のニュース">→</button>
+    </div>
+  </section>
+  <footer>※公開情報をもとに自分の言葉で要約しています。数値は各社・各機関の公表値や報道にもとづくもので、詳細は出典元をご確認ください。</footer>
+</div>
+<script>
+(function(){
+  var track=document.getElementById('track'),cards=track.querySelectorAll('.card'),total=cards.length,cur=0;
+  var dotsWrap=document.getElementById('dots'),bar=document.getElementById('bar'),counter=document.getElementById('counter');
+  function pad(n){return String(n).padStart(2,'0');}
+  for(var i=0;i<total;i++){(function(i){var b=document.createElement('button');b.className='dot';b.setAttribute('aria-label',(i+1)+'件目へ');b.addEventListener('click',function(){go(i);});dotsWrap.appendChild(b);})(i);}
+  var dots=dotsWrap.querySelectorAll('.dot');
+  function render(){
+    track.style.transform='translateX('+(-cur*100)+'%)';
+    for(var i=0;i<total;i++){dots[i].classList.toggle('active',i===cur);cards[i].setAttribute('aria-hidden',i===cur?'false':'true');}
+    bar.style.width=((cur+1)/total*100)+'%';
+    counter.textContent=pad(cur+1)+' / '+pad(total);
+  }
+  function go(i){cur=(i+total)%total;render();}
+  document.getElementById('next').addEventListener('click',function(){go(cur+1);});
+  document.getElementById('prev').addEventListener('click',function(){go(cur-1);});
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+  var sx=0,sy=0,vp=document.getElementById('viewport');
+  vp.addEventListener('touchstart',function(e){sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY;},{passive:true});
+  vp.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){go(dx<0?cur+1:cur-1);}},{passive:true});
+  render();
+})();
+</script>
+</body>
+</html>
