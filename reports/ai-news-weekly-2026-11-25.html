@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIニュース週報 ｜ 2026年11月25日号</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a08;--bg2:#15130f;--card:#17140f;--ink:#f3ece0;--soft:#bfb5a3;--muted:#8d846f;--gold:#d4af6a;--gold2:#a8843f;--line:rgba(212,175,106,.28)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100vh;background:var(--bg);overflow-x:hidden}
+body{color:var(--ink);font-family:"Noto Sans JP",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;
+  background:radial-gradient(ellipse at 50% -10%,rgba(212,175,106,.16),transparent 60%),var(--bg)}
+.back-btn{display:inline-flex;align-items:center;gap:6px;margin:16px 0 0 16px;padding:8px 16px;border:1px solid var(--line);border-radius:2px;background:rgba(23,20,15,.8);color:var(--gold);font-size:13px;font-weight:500;letter-spacing:.06em;text-decoration:none;transition:background .25s ease,color .25s ease,border-color .25s ease}
+.back-btn:hover,.back-btn:focus-visible{background:var(--gold);color:#16120a;border-color:var(--gold);outline:none}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 56px}
+.mast{text-align:center;padding:10px 0 18px;opacity:0;animation:fade .8s ease forwards}
+.mast .kicker{font-family:"Playfair Display",serif;font-style:italic;font-size:13px;letter-spacing:.32em;color:var(--gold)}
+.mast h1{font-family:"Playfair Display","Noto Serif JP",serif;font-weight:800;font-size:clamp(30px,8vw,54px);line-height:1.1;margin:8px 0 6px;color:var(--ink)}
+.mast .jp{font-family:"Noto Serif JP",serif;font-weight:700;font-size:14px;letter-spacing:.32em;color:var(--soft)}
+.rule{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:11px;letter-spacing:.2em;margin:14px 0 0;justify-content:center;flex-wrap:wrap}
+.rule::before,.rule::after{content:"";flex:1 1 40px;height:1px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);min-width:24px}
+.ticker-wrap{height:44px;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:18px 0 22px;background:var(--bg2);opacity:0;animation:fade .8s .2s ease forwards}
+.ticker-track{display:flex;align-items:center;height:44px;width:max-content;white-space:nowrap;animation:tick 64s linear infinite}
+.ticker-track span{flex:0 0 auto;padding:0 26px;font-size:13px;color:var(--soft)}
+.ticker-track span b{color:var(--gold);font-weight:500;margin-right:6px;font-family:"Playfair Display",serif}
+@keyframes tick{to{transform:translateX(-50%)}}
+.stage{opacity:0;animation:fade .8s .35s ease forwards}
+.progress{height:2px;background:rgba(212,175,106,.15);margin-bottom:16px}
+.progress i{display:block;height:100%;width:12.5%;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .5s cubic-bezier(.65,0,.35,1)}
+.cards{display:grid}
+.card{grid-area:1/1;position:relative;background:linear-gradient(180deg,#1b1812,var(--card));border:1px solid var(--line);padding:28px 28px 22px;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .5s cubic-bezier(.65,0,.35,1),transform .5s cubic-bezier(.65,0,.35,1),visibility 0s .5s}
+.card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(212,175,106,.12);pointer-events:none}
+.card.active{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.card.prev{transform:translateY(-14px)}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-size:11px;letter-spacing:.14em;color:var(--gold);border:1px solid var(--line);padding:3px 12px}
+.heat{font-size:13px;letter-spacing:1px}
+.no{font-family:"Playfair Display",serif;font-style:italic;font-size:15px;color:var(--gold);margin-top:16px}
+.no i{color:var(--muted);font-style:normal;font-size:12px}
+.card h2{font-family:"Noto Serif JP",serif;font-weight:700;font-size:clamp(19px,4.4vw,25px);line-height:1.55;margin:6px 0 14px;color:var(--ink);overflow-wrap:anywhere}
+.summary{font-size:14.5px;line-height:1.95;color:var(--soft);flex-grow:1}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);letter-spacing:.03em}
+.controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:24px}
+.nav-btn{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--gold);font-size:18px;cursor:pointer;transition:background .25s ease,color .25s ease;font-family:inherit}
+.nav-btn:hover,.nav-btn:focus-visible{background:var(--gold);color:#16120a;outline:none}
+.dots{display:flex;gap:8px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;border:0;background:rgba(212,175,106,.3);cursor:pointer;padding:0;transition:all .3s ease}
+.dot.active{background:var(--gold);width:22px;border-radius:4px}
+.counter{text-align:center;margin-top:12px;font-family:"Playfair Display",serif;font-style:italic;font-size:14px;letter-spacing:.18em;color:var(--muted)}
+.foot{margin-top:30px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);text-align:center;line-height:1.8}
+@keyframes fade{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (max-width:480px){.card{padding:22px 18px 18px}.summary{font-size:14px;line-height:1.85}.controls{gap:10px}.dots{gap:6px}.ticker-track span{font-size:12px;padding:0 18px}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}.card{transition:none}}
+</style>
+</head>
+<body>
+<a class="back-btn" href="../index.html" aria-label="アーカイブ一覧へ戻る">← 一覧へ戻る</a>
+<div class="wrap">
+  <header class="mast">
+    <div class="kicker">The Weekly Edition</div>
+    <h1>AI Weekly</h1>
+    <div class="jp">AIニュース週報</div>
+    <div class="rule">2026年11月17日 〜 11月25日 ｜ 全8件</div>
+  </header>
+  <div class="ticker-wrap"><div class="ticker-track"><span><b>01</b>NVIDIA、フアン氏がCEOに復帰</span><span><b>02</b>Anthropic、NASDAQ上場で初値34%高</span><span><b>03</b>OpenAI「GPT-6.2 Astra / Sol」発表</span><span><b>04</b>Google「Gemini 4 Neon」発表</span><span><b>05</b>Microsoft「Agent 365」一般提供</span><span><b>06</b>Amazon・AMD、AI関連の大型買収</span><span><b>07</b>米中、軍事AIで人間の関与に一致と報道</span><span><b>08</b>「Tasks in Gemini」が日本でも無料に</span><span><b>01</b>NVIDIA、フアン氏がCEOに復帰</span><span><b>02</b>Anthropic、NASDAQ上場で初値34%高</span><span><b>03</b>OpenAI「GPT-6.2 Astra / Sol」発表</span><span><b>04</b>Google「Gemini 4 Neon」発表</span><span><b>05</b>Microsoft「Agent 365」一般提供</span><span><b>06</b>Amazon・AMD、AI関連の大型買収</span><span><b>07</b>米中、軍事AIで人間の関与に一致と報道</span><span><b>08</b>「Tasks in Gemini」が日本でも無料に</span></div></div>
+  <main class="stage" id="stage">
+    <div class="progress"><i id="bar"></i></div>
+    <div class="cards" id="cards">
+    <article class="card active" aria-label="ニュース1">
+      <div class="card-top"><span class="tag">NVIDIA｜人事</span><span class="heat" aria-label="熱度5">🔥🔥🔥🔥🔥</span></div>
+      <div class="no">No.01 <i>/ 08</i></div>
+      <h2>NVIDIA、ジェンスン・フアン氏のCEO復帰を決定　株価は1日で約31%上昇</h2>
+      <p class="summary">NVIDIAの取締役会は11月23日、12日に辞任したジェンスン・フアン氏を社長兼CEO・取締役に復帰させると全会一致で決めた。米政府の高いレベルと協議し、国家安全保障上のリスクはないと判断したと説明している。社外取締役による調査は続け、輸出管理を担う委員会も新設する。同日の株価は約31.5%高の165.05ドルで引け、ナスダック総合指数も6.51%上昇したと報じられている。</p>
+      <div class="meta"><span>出典：NVIDIA発表／CNBC・AP報道</span><span>2026.11.23</span></div>
+    </article>
+    <article class="card" aria-label="ニュース2">
+      <div class="card-top"><span class="tag">Anthropic｜上場</span><span class="heat" aria-label="熱度5">🔥🔥🔥🔥🔥</span></div>
+      <div class="no">No.02 <i>/ 08</i></div>
+      <h2>Anthropic、NASDAQに上場　公開価格83ドル、初値は34%高の111.50ドル</h2>
+      <p class="summary">Anthropicは11月18日、公開価格を1株83ドルに決め、9億8,000万株を売り出して約813億ドルを調達した。19日にティッカー「ANT」でNASDAQに上場し、初値は公開価格を34%上回る111.50ドルだったと報じられている。追加売り出しと同時私募を合わせた総調達額は約1,195億ドルとされる。一方、23日の終値は87.64ドルまで下がり、上場直後の勢いには一服感も出ている。</p>
+      <div class="meta"><span>出典：Anthropic発表／tech-noisy・報道</span><span>2026.11.20</span></div>
+    </article>
+    <article class="card" aria-label="ニュース3">
+      <div class="card-top"><span class="tag">OpenAI｜新モデル</span><span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span></div>
+      <div class="no">No.03 <i>/ 08</i></div>
+      <h2>OpenAI「GPT-6.2 Astra」「GPT-6.2 Sol」を発表　Astraはコスト20%減</h2>
+      <p class="summary">OpenAIは11月17日、最上位向けの「GPT-6.2 Astra」と日常使い向けの「GPT-6.2 Sol」を発表し、ChatGPTの有料プランやCodex、APIで提供を始めた。Astraは前世代より利用コストを約20%抑え、API料金は入力100万トークンあたり8ドルとされる。20日には医薬化学の推論力を測るベンチマーク「MedChemBench」も公開し、Astraが84.5%で首位になったと伝えられている。</p>
+      <div class="meta"><span>出典：OpenAI発表／tech-noisy</span><span>2026.11.17</span></div>
+    </article>
+    <article class="card" aria-label="ニュース4">
+      <div class="card-top"><span class="tag">Google｜新モデル</span><span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span></div>
+      <div class="no">No.04 <i>/ 08</i></div>
+      <h2>Google「Gemini 4 Neon」を発表　コーディング系の評価で首位、価格は抑えめ</h2>
+      <p class="summary">Googleは11月18日、新モデル「Gemini 4 Neon」を発表した。100万トークンの文脈に対応し、第三者評価のArtificial Analysisでは総合3位、AIにコーディング作業を任せる評価では1位になったとされる。標準設定での作業あたりコストは前のGemini 4 Carbonより32%低く、API料金は入力100万トークン3ドル。同週にはMac版Geminiでパソコン操作を代行する機能も米国で始まった。</p>
+      <div class="meta"><span>出典：Google発表／tech-noisy</span><span>2026.11.18</span></div>
+    </article>
+    <article class="card" aria-label="ニュース5">
+      <div class="card-top"><span class="tag">Microsoft｜企業向け</span><span class="heat" aria-label="熱度3">🔥🔥🔥</span></div>
+      <div class="no">No.05 <i>/ 08</i></div>
+      <h2>Microsoft Ignite 2026、AIエージェント管理基盤「Agent 365」が一般提供に</h2>
+      <p class="summary">Microsoftは11月17日に始まった年次イベント「Ignite 2026」で、企業内のAIエージェントをまとめて管理する「Agent 365」の一般提供を発表した。企業の中ではすでに5,000万件を超えるエージェントが動いているという。あわせて家庭向けの「Copilot Home」や、Copilotの中でOfficeを使える機能、AIコーディングモデル「Code 2」の一般提供も始まり、業務でのAI活用がさらに進みそうだ。</p>
+      <div class="meta"><span>出典：Microsoft発表／tech-noisy</span><span>2026.11.17</span></div>
+    </article>
+    <article class="card" aria-label="ニュース6">
+      <div class="card-top"><span class="tag">買収｜半導体</span><span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span></div>
+      <div class="no">No.06 <i>/ 08</i></div>
+      <h2>AI関連の大型買収相次ぐ　AmazonはDecartの技術取得、AMDはWorld Labs買収を完了</h2>
+      <p class="summary">Amazonは、AIの処理を高速化するDecartの技術を取得し、創業者や技術者を迎えると発表した。条件は非公表だが、約75億ドル規模とBloombergが報じている。自社のAIチップ「Trainium」をNVIDIAに対抗できるものにする狙いとみられる。AMDも16日、空間AIのWorld Labsの買収を約82億ドル相当の株式で完了し、創業者のフェイフェイ・リー氏が同社幹部に就いた。</p>
+      <div class="meta"><span>出典：Amazon・AMD発表／TechCrunch報道</span><span>2026.11.23</span></div>
+    </article>
+    <article class="card" aria-label="ニュース7">
+      <div class="card-top"><span class="tag">規制｜国際</span><span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span></div>
+      <div class="no">No.07 <i>/ 08</i></div>
+      <h2>米中、軍事AIの重要判断には人間が関与することで一致と報道　米州知事も連邦ルールを要請</h2>
+      <p class="summary">ロイター通信は11月20日、ベッセント米財務長官の話として、トランプ大統領と習近平国家主席が軍事AIの重要な判断に人間が関わるべきだという点で一致したと報じた。米中がAIの共同の安全策を検討しているとの報道もある。米国内では超党派の州知事グループが、最先端AIの安全審査や重大事故の報告について、連邦議会に全国共通のルールづくりを求めた。</p>
+      <div class="meta"><span>出典：ロイター／全米知事協会</span><span>2026.11.20</span></div>
+    </article>
+    <article class="card" aria-label="ニュース8">
+      <div class="card-top"><span class="tag">日本｜サービス</span><span class="heat" aria-label="熱度3">🔥🔥🔥</span></div>
+      <div class="no">No.08 <i>/ 08</i></div>
+      <h2>「Tasks in Gemini」が日本でも無料に　60超のアプリと連携し支払いにも対応</h2>
+      <p class="summary">Googleは、日々の用事をAIに任せられる「Tasks in Gemini」を、日本や米国、韓国など6か国で無料で使えるようにした。軽量モデルのGemini 4 Hydrogenで動き、60以上のアプリと連携する。MastercardやVisaによる支払いにも対応し、予約や購入まで進められるという。AWSも同週、Amazon Bedrockのウェブ検索機能で日本語と国の指定に対応しており、国内での使い勝手が広がっている。</p>
+      <div class="meta"><span>出典：Google発表／iret.media</span><span>2026.11.24</span></div>
+    </article>
+    </div>
+    <div class="controls">
+      <button class="nav-btn" id="prev" aria-label="前のニュース">←</button>
+      <div class="dots" id="dots"></div>
+      <button class="nav-btn" id="next" aria-label="次のニュース">→</button>
+    </div>
+    <div class="counter" id="counter">01 / 08</div>
+  </main>
+  <div class="foot">※本レポートは公開報道をもとにした要約です。数値や日付は各出典の報道時点のもので、詳細は出典元をご確認ください。<br>Moulin-R</div>
+</div>
+<script>
+(function(){
+  var cards=document.querySelectorAll('.card'),total=cards.length,cur=0;
+  var dotsWrap=document.getElementById('dots'),bar=document.getElementById('bar'),counter=document.getElementById('counter');
+  for(var i=0;i<total;i++){(function(i){var d=document.createElement('button');d.className='dot';d.setAttribute('aria-label',(i+1)+'件目へ');d.addEventListener('click',function(){go(i)});dotsWrap.appendChild(d)})(i)}
+  var dots=dotsWrap.querySelectorAll('.dot');
+  function pad(n){return String(n).padStart(2,'0')}
+  function render(){
+    cards.forEach(function(c,i){c.classList.remove('active','prev');if(i===cur)c.classList.add('active');else if(i<cur)c.classList.add('prev')});
+    dots.forEach(function(d,i){d.classList.toggle('active',i===cur)});
+    bar.style.width=((cur+1)/total*100)+'%';
+    counter.textContent=pad(cur+1)+' / '+pad(total);
+  }
+  function go(i){cur=(i+total)%total;render()}
+  document.getElementById('next').addEventListener('click',function(){go(cur+1)});
+  document.getElementById('prev').addEventListener('click',function(){go(cur-1)});
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+  var sx=0,stage=document.getElementById('stage');
+  stage.addEventListener('touchstart',function(e){sx=e.changedTouches[0].screenX},{passive:true});
+  stage.addEventListener('touchend',function(e){var dx=e.changedTouches[0].screenX-sx;if(dx>50)go(cur-1);if(dx<-50)go(cur+1)},{passive:true});
+  render();
+})();
+</script>
+</body>
+</html>
