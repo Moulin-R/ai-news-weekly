@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIニュース週報 ｜ 2026年12月1日号</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700&family=Noto+Sans+JP:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6e9ef;--ink:#2b3140;--soft:#4f5869;--muted:#7a8394;--accent:#5b6cff;--accent2:#8a5bff;--hi:#ffffff;--lo:#b8bec9}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100vh;background:var(--bg);overflow-x:hidden}
+body{color:var(--ink);font-family:"Noto Sans JP",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+.back-btn{display:inline-flex;align-items:center;gap:6px;margin:16px 0 0 16px;padding:9px 18px;border-radius:999px;background:var(--bg);color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.04em;text-decoration:none;box-shadow:5px 5px 10px var(--lo),-5px -5px 10px var(--hi);transition:box-shadow .2s ease,color .2s ease}
+.back-btn:hover,.back-btn:focus-visible{box-shadow:inset 4px 4px 8px var(--lo),inset -4px -4px 8px var(--hi);outline:none}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px 56px}
+.mast{text-align:center;padding:10px 0 6px;opacity:0;animation:fade .7s ease forwards}
+.mast .kicker{font-family:"DM Serif Display",serif;font-size:13px;letter-spacing:.3em;color:var(--accent)}
+.mast h1{font-family:"DM Serif Display","Noto Serif JP",serif;font-weight:400;font-size:clamp(32px,8vw,54px);line-height:1.1;margin:8px 0 6px;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mast .jp{font-weight:700;font-size:14px;letter-spacing:.3em;color:var(--soft)}
+.rule{display:inline-block;margin-top:14px;padding:6px 16px;border-radius:999px;font-size:12px;color:var(--soft);box-shadow:inset 3px 3px 6px var(--lo),inset -3px -3px 6px var(--hi)}
+.ticker-wrap{height:46px;overflow:hidden;border-radius:999px;margin:20px 0 24px;box-shadow:inset 4px 4px 8px var(--lo),inset -4px -4px 8px var(--hi);opacity:0;animation:fade .7s .15s ease forwards}
+.ticker-track{display:flex;align-items:center;height:46px;width:max-content;white-space:nowrap;animation:tick 64s linear infinite}
+.ticker-track span{flex:0 0 auto;padding:0 24px;font-size:13px;color:var(--soft)}
+.ticker-track span b{color:var(--accent);font-weight:700;margin-right:6px}
+@keyframes tick{to{transform:translateX(-50%)}}
+.stage{opacity:0;animation:fade .7s .3s ease forwards}
+.progress{height:8px;border-radius:999px;margin-bottom:20px;box-shadow:inset 2px 2px 4px var(--lo),inset -2px -2px 4px var(--hi);overflow:hidden}
+.progress i{display:block;height:100%;width:12.5%;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .5s cubic-bezier(.65,0,.35,1)}
+.cards{display:grid}
+.card{grid-area:1/1;background:var(--bg);border-radius:28px;padding:28px 28px 22px;display:flex;flex-direction:column;box-shadow:10px 10px 22px var(--lo),-10px -10px 22px var(--hi);
+  opacity:0;visibility:hidden;transform:scale(.97);transition:opacity .5s cubic-bezier(.65,0,.35,1),transform .5s cubic-bezier(.65,0,.35,1),visibility 0s .5s}
+.card.active{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent);padding:5px 14px;border-radius:999px;box-shadow:inset 3px 3px 6px var(--lo),inset -3px -3px 6px var(--hi)}
+.heat{font-size:13px;letter-spacing:1px}
+.no{font-family:"DM Serif Display",serif;font-size:16px;color:var(--accent);margin-top:16px}
+.no i{color:var(--muted);font-style:normal;font-size:12px}
+.card h2{font-weight:700;font-size:clamp(19px,4.4vw,24px);line-height:1.55;margin:6px 0 14px;color:var(--ink);overflow-wrap:anywhere}
+.summary{font-size:14.5px;line-height:1.95;color:var(--soft);flex-grow:1}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:12px;border-top:1px solid rgba(122,131,148,.25);font-size:11.5px;color:var(--muted)}
+.controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:28px}
+.nav-btn{width:50px;height:50px;border:0;border-radius:50%;background:var(--bg);color:var(--accent);font-size:18px;cursor:pointer;box-shadow:5px 5px 10px var(--lo),-5px -5px 10px var(--hi);transition:box-shadow .2s ease;font-family:inherit}
+.nav-btn:hover,.nav-btn:focus-visible{box-shadow:inset 4px 4px 8px var(--lo),inset -4px -4px 8px var(--hi);outline:none}
+.dots{display:flex;gap:8px;align-items:center}
+.dot{width:9px;height:9px;border-radius:50%;border:0;background:var(--bg);box-shadow:inset 2px 2px 3px var(--lo),inset -2px -2px 3px var(--hi);cursor:pointer;padding:0;transition:all .3s ease}
+.dot.active{background:linear-gradient(90deg,var(--accent),var(--accent2));width:24px;border-radius:5px;box-shadow:none}
+.counter{text-align:center;margin-top:14px;font-family:"DM Serif Display",serif;font-size:15px;letter-spacing:.18em;color:var(--muted)}
+.foot{margin-top:32px;font-size:11px;color:var(--muted);text-align:center;line-height:1.8}
+@keyframes fade{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (max-width:480px){.card{padding:22px 18px 18px;border-radius:22px}.summary{font-size:14px;line-height:1.85}.controls{gap:10px}.dots{gap:6px}.ticker-track span{font-size:12px;padding:0 18px}}
+@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}.card{transition:none}}
+</style>
+</head>
+<body>
+<a class="back-btn" href="../index.html" aria-label="アーカイブ一覧へ戻る">← 一覧へ戻る</a>
+<div class="wrap">
+  <header class="mast">
+    <div class="kicker">WEEKLY ISSUE</div>
+    <h1>AI Weekly</h1>
+    <div class="jp">AIニュース週報</div>
+    <div class="rule">2026年11月25日 〜 12月1日 ｜ 全8件</div>
+  </header>
+  <div class="ticker-wrap"><div class="ticker-track"><span><b>01</b>AI法改正へ、安全対策と事故報告の義務化を提言</span><span><b>02</b>「Claude Duet」が日本でも利用可能に</span><span><b>03</b>Anthropic「Claude Ship」公開</span><span><b>04</b>Google Workspace、MCPサーバーを一般提供</span><span><b>05</b>NVIDIA、東南アジア向け出荷停止を要請と報道</span><span><b>06</b>DeepSeek「DeepSeekMath-V2」公開</span><span><b>07</b>OpenAI、GPT-6系でタンパク質を設計</span><span><b>08</b>東京電力、10.2兆円投資でAIデータセンター誘致へ</span><span><b>01</b>AI法改正へ、安全対策と事故報告の義務化を提言</span><span><b>02</b>「Claude Duet」が日本でも利用可能に</span><span><b>03</b>Anthropic「Claude Ship」公開</span><span><b>04</b>Google Workspace、MCPサーバーを一般提供</span><span><b>05</b>NVIDIA、東南アジア向け出荷停止を要請と報道</span><span><b>06</b>DeepSeek「DeepSeekMath-V2」公開</span><span><b>07</b>OpenAI、GPT-6系でタンパク質を設計</span><span><b>08</b>東京電力、10.2兆円投資でAIデータセンター誘致へ</span></div></div>
+  <main class="stage" id="stage">
+    <div class="progress"><i id="bar"></i></div>
+    <div class="cards" id="cards">
+    <article class="card active" aria-label="ニュース1">
+      <div class="card-top"><span class="tag">日本｜規制</span><span class="heat" aria-label="熱度5">🔥🔥🔥🔥🔥</span></div>
+      <div class="no">No.01 <i>/ 08</i></div>
+      <h2>AI法改正へ有識者が提言案　高性能AIの事業者に安全対策と事故報告を義務化</h2>
+      <p class="summary">政府の有識者会議は11月27日、AI法の改正に向けた提言案を示したと報じられている。高性能なAIを提供する事業者に安全確保の措置を義務づけ、重大な事故が起きた場合は国への報告を求める内容で、国の命令に従わない場合の罰則も盛り込まれた。現行のAI法は努力義務が中心で、方針が大きく変わる可能性がある。改正はまだ検討段階で、新しい義務はまだ適用されていない。</p>
+      <div class="meta"><span>出典：テレビ朝日報道</span><span>2026.11.27</span></div>
+    </article>
+    <article class="card" aria-label="ニュース2">
+      <div class="card-top"><span class="tag">Anthropic｜日本</span><span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span></div>
+      <div class="no">No.02 <i>/ 08</i></div>
+      <h2>AI秘書「Claude Duet」が日本でも利用可能に　有料プラン向けにリサーチプレビュー</h2>
+      <p class="summary">Anthropicは11月26日、米国などで先行していたAI秘書型エージェント「Claude Duet」を、日本でもリサーチプレビューとして提供し始めたと報じられている。有料プランの利用者が対象で、音声での会話、メールや予定の管理、資料やWebアプリの作成、情報収集と通知などを任せられるという。試験提供の段階のため、機能や対象は今後変わる可能性がある。</p>
+      <div class="meta"><span>出典：ITmedia AI+</span><span>2026.11.26</span></div>
+    </article>
+    <article class="card" aria-label="ニュース3">
+      <div class="card-top"><span class="tag">Anthropic｜開発</span><span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span></div>
+      <div class="no">No.03 <i>/ 08</i></div>
+      <h2>Anthropic「Claude Ship」を公開　PRのレビューから承認までをAIが支援</h2>
+      <p class="summary">Anthropicは11月23日、ソースコードの変更提案（PR）のレビュー、修正、承認を支援する「Claude Ship」をベータ公開した。Team・Enterpriseプランで、GitHubとつないで使う。24日には、MCPサーバーがツールと一緒に「スキル」を配布できる機能もベータで始まり、複数のサーバーを使う場合の文脈の消費を最大85%減らせると同社は説明している。開発作業の自動化がさらに進みそうだ。</p>
+      <div class="meta"><span>出典：Anthropic発表／tech-noisy</span><span>2026.11.24</span></div>
+    </article>
+    <article class="card" aria-label="ニュース4">
+      <div class="card-top"><span class="tag">Google｜企業向け</span><span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span></div>
+      <div class="no">No.04 <i>/ 08</i></div>
+      <h2>Google Workspace、AIエージェント向け「MCPサーバー」を一般提供　API利用にルール</h2>
+      <p class="summary">Googleは11月24日、Gmail、ドライブ、ドキュメント、カレンダーなどをAIエージェントから操作できるMCPサーバーとCLIの一般提供を始めた。今後はエージェントからの利用にこれらを通すことが求められ、2027年2月から技術的に適用される。API利用枠は無料の標準枠と、超過分だけ課金される枠に整理され、課金は2027年4月から。アクティブな開発者の99%超は追加費用なしで使えるとしている。</p>
+      <div class="meta"><span>出典：Google発表／sakuru-games</span><span>2026.11.24</span></div>
+    </article>
+    <article class="card" aria-label="ニュース5">
+      <div class="card-top"><span class="tag">NVIDIA｜輸出規制</span><span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span></div>
+      <div class="no">No.05 <i>/ 08</i></div>
+      <h2>NVIDIA、東南アジア向けサーバーの出荷停止を要請と報道　フアンCEOは議会で証言へ</h2>
+      <p class="summary">ロイター通信は11月26日、NVIDIAが製造パートナーに対し、自社の半導体を載せたサーバーのシンガポール、マレーシア、タイ、インドネシア向け出荷を止めるよう求めたと報じた。第三国を経由した中国への先端チップ流出を防ぐ米国の輸出規制が背景とみられる。CEOに復帰したジェンスン・フアン氏は今週、上下両院の委員会で証言する予定と伝えられており、動向が注目される。</p>
+      <div class="meta"><span>出典：ロイター／The Verge報道</span><span>2026.11.26</span></div>
+    </article>
+    <article class="card" aria-label="ニュース6">
+      <div class="card-top"><span class="tag">中国勢｜オープンAI</span><span class="heat" aria-label="熱度3">🔥🔥🔥</span></div>
+      <div class="no">No.06 <i>/ 08</i></div>
+      <h2>DeepSeek、数学特化モデル「DeepSeekMath-V2」を公開　難関大会で高得点</h2>
+      <p class="summary">中国のDeepSeekは11月27日、数学の推論に特化したオープンウェイトのモデル「DeepSeekMath-V2」を公開した。6,850億パラメーター規模で、商用利用もしやすいApache 2.0ライセンス。米国の大学生向け数学コンテスト「Putnam」では120点中118点、2025年の国際数学オリンピックの問題では6問中5問を解いたとされる。重みや学習の詳細も公開されている。</p>
+      <div class="meta"><span>出典：tech-noisy（GitHub公開情報）</span><span>2026.11.27</span></div>
+    </article>
+    <article class="card" aria-label="ニュース7">
+      <div class="card-top"><span class="tag">OpenAI｜研究</span><span class="heat" aria-label="熱度3">🔥🔥🔥</span></div>
+      <div class="no">No.07 <i>/ 08</i></div>
+      <h2>OpenAI、GPT-6系モデルでタンパク質を設計　専用の生物学AIなしで結合を確認</h2>
+      <p class="summary">OpenAIは11月24日、GPT-6系の言語モデルが、生物学専用のAIを使わず推論とプログラムだけでタンパク質を設計できたとする研究成果を発表した。提携先との実験では、設計した小型タンパク質322件のうち35件が狙った標的に結合したという。一方、配列から立体構造を予測する力はまだ弱いとしている。研究段階の成果で、製品としての提供予定は示されていない。</p>
+      <div class="meta"><span>出典：OpenAI発表／sakuru-games</span><span>2026.11.24</span></div>
+    </article>
+    <article class="card" aria-label="ニュース8">
+      <div class="card-top"><span class="tag">日本｜インフラ</span><span class="heat" aria-label="熱度3">🔥🔥🔥</span></div>
+      <div class="no">No.08 <i>/ 08</i></div>
+      <h2>東京電力、2035年度までに10.2兆円投資へ　AIデータセンターの誘致を推進と報道</h2>
+      <p class="summary">東京電力ホールディングスが、2035年度までに送電網や原子力発電所などへ10.2兆円を投じ、AI向けデータセンターの誘致を進める計画だと11月27日に報じられた。生成AIの普及で、データセンターの電力需要は世界的に急増している。国内でも電力の確保が立地を左右する課題になっており、電力会社がAIインフラの担い手として存在感を強めている。</p>
+      <div class="meta"><span>出典：株探ニュース</span><span>2026.11.27</span></div>
+    </article>
+    </div>
+    <div class="controls">
+      <button class="nav-btn" id="prev" aria-label="前のニュース">←</button>
+      <div class="dots" id="dots"></div>
+      <button class="nav-btn" id="next" aria-label="次のニュース">→</button>
+    </div>
+    <div class="counter" id="counter">01 / 08</div>
+  </main>
+  <div class="foot">※本レポートは公開報道をもとにした要約です。数値や日付は各出典の報道時点のもので、詳細は出典元をご確認ください。<br>Moulin-R</div>
+</div>
+<script>
+(function(){
+  var cards=document.querySelectorAll('.card'),total=cards.length,cur=0;
+  var dotsWrap=document.getElementById('dots'),bar=document.getElementById('bar'),counter=document.getElementById('counter');
+  for(var i=0;i<total;i++){(function(i){var d=document.createElement('button');d.className='dot';d.setAttribute('aria-label',(i+1)+'件目へ');d.addEventListener('click',function(){go(i)});dotsWrap.appendChild(d)})(i)}
+  var dots=dotsWrap.querySelectorAll('.dot');
+  function pad(n){return String(n).padStart(2,'0')}
+  function render(){
+    cards.forEach(function(c,i){c.classList.remove('active','prev');if(i===cur)c.classList.add('active');else if(i<cur)c.classList.add('prev')});
+    dots.forEach(function(d,i){d.classList.toggle('active',i===cur)});
+    bar.style.width=((cur+1)/total*100)+'%';
+    counter.textContent=pad(cur+1)+' / '+pad(total);
+  }
+  function go(i){cur=(i+total)%total;render()}
+  document.getElementById('next').addEventListener('click',function(){go(cur+1)});
+  document.getElementById('prev').addEventListener('click',function(){go(cur-1)});
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+  var sx=0,stage=document.getElementById('stage');
+  stage.addEventListener('touchstart',function(e){sx=e.changedTouches[0].screenX},{passive:true});
+  stage.addEventListener('touchend',function(e){var dx=e.changedTouches[0].screenX-sx;if(dx>50)go(cur-1);if(dx<-50)go(cur+1)},{passive:true});
+  render();
+})();
+</script>
+</body>
+</html>
