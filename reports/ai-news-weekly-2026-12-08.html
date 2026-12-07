@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIニュース週報 ｜ 2026年12月8日号</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;600;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Space+Mono:wght@400;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3ede1;
+    --paper-deep:#e9e1d0;
+    --ink:#1d1b18;
+    --ink-soft:#4f4a42;
+    --rule:#1d1b18;
+    --red:#b0281f;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:var(--paper);color:var(--ink);overflow-x:hidden;}
+  body{
+    min-height:100vh;
+    font-family:'Noto Serif JP',serif;
+    background:
+      repeating-linear-gradient(0deg, rgba(0,0,0,0.018) 0 1px, transparent 1px 3px),
+      var(--paper);
+    padding:20px 16px 48px;
+  }
+  .page{max-width:760px;margin:0 auto;}
+  .back-btn{
+    display:inline-flex;align-items:center;gap:6px;
+    margin:0 0 18px;
+    padding:7px 14px;
+    border:2px solid var(--ink);
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Space Mono',monospace;
+    font-size:12px;font-weight:700;letter-spacing:.06em;
+    text-decoration:none;
+    box-shadow:3px 3px 0 var(--ink);
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .back-btn:hover,.back-btn:focus-visible{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink);background:var(--paper-deep);outline:none;}
+
+  .masthead{border-top:4px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 0 12px;text-align:center;opacity:0;animation:fade .7s ease forwards;}
+  .masthead .en{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(30px,8vw,56px);letter-spacing:.02em;line-height:1.05;}
+  .masthead .ja{font-weight:900;font-size:clamp(16px,4vw,22px);letter-spacing:.3em;margin-top:6px;}
+  .dateline{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;border-bottom:4px double var(--rule);padding:8px 2px;font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:var(--ink-soft);opacity:0;animation:fade .7s .15s ease forwards;}
+
+  .ticker-wrap{width:100%;height:44px;overflow:hidden;border-bottom:1px solid var(--rule);margin-bottom:22px;flex-shrink:0;background:var(--ink);}
+  .ticker-track{display:flex;align-items:center;height:44px;width:max-content;white-space:nowrap;animation:scroll 60s linear infinite;}
+  .ticker-track span{flex:0 0 auto;display:block;padding:0 28px;font-family:'Noto Sans JP',sans-serif;font-size:13.5px;font-weight:500;color:var(--paper);}
+  .ticker-track span::before{content:'■';color:var(--red);margin-right:10px;font-size:10px;vertical-align:2px;}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  .progress-track{height:4px;background:var(--paper-deep);border:1px solid var(--ink);margin-bottom:16px;}
+  .progress-fill{height:100%;width:12.5%;background:var(--red);transition:width .45s cubic-bezier(.65,0,.35,1);}
+
+  .stage{opacity:0;animation:fade .7s .3s ease forwards;}
+  .cards{display:grid;}
+  .card{
+    grid-area:1/1;
+    background:#fbf8f1;
+    border:2px solid var(--ink);
+    box-shadow:6px 6px 0 var(--ink);
+    padding:26px 28px 22px;
+    display:flex;flex-direction:column;
+    opacity:0;visibility:hidden;
+    transform:translateX(36px);
+    transition:opacity .5s cubic-bezier(.65,0,.35,1), transform .5s cubic-bezier(.65,0,.35,1), visibility 0s .5s;
+  }
+  .card.active{opacity:1;visibility:visible;transform:none;transition:opacity .5s cubic-bezier(.65,0,.35,1), transform .5s cubic-bezier(.65,0,.35,1), visibility 0s;}
+  .card.prev{transform:translateX(-36px);}
+  .card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:14px;}
+  .tag{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.08em;background:var(--red);color:#fff;padding:3px 10px;}
+  .heat{font-size:13px;letter-spacing:1px;white-space:nowrap;}
+  .kicker{font-family:'Space Mono',monospace;font-size:11px;color:var(--red);letter-spacing:.12em;margin-bottom:6px;}
+  .card h2{font-weight:900;font-size:clamp(19px,4.4vw,26px);line-height:1.5;margin-bottom:14px;overflow-wrap:anywhere;}
+  .card .summary{font-size:14.5px;line-height:1.95;color:var(--ink-soft);text-align:justify;flex-grow:1;}
+  .card .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-top:18px;padding-top:10px;border-top:1px dashed var(--ink);font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-soft);}
+
+  .controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:26px;}
+  .nav-btn{width:44px;height:44px;flex:0 0 auto;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font-family:'Space Mono',monospace;font-size:18px;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .15s ease, box-shadow .15s ease;}
+  .nav-btn:hover,.nav-btn:focus-visible{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink);outline:none;}
+  .dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+  .dot{width:10px;height:10px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;padding:0;transition:background .2s ease, transform .2s ease;}
+  .dot.active{background:var(--red);border-color:var(--red);transform:scale(1.2);}
+  .counter{text-align:center;margin-top:12px;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.15em;color:var(--ink-soft);}
+  .footer-note{margin-top:30px;padding-top:12px;border-top:1px solid var(--ink);font-size:11px;line-height:1.8;color:var(--ink-soft);text-align:center;font-family:'Noto Sans JP',sans-serif;}
+  @keyframes fade{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+  @media (max-width:480px){
+    .card{padding:20px 18px 18px;box-shadow:4px 4px 0 var(--ink);}
+    .ticker-track span{font-size:12.5px;padding:0 20px;}
+    .dots{gap:6px;}
+    .controls{gap:10px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .ticker-track{animation-duration:200s;}
+    .card,.card.active{transition:none;}
+  }
+</style>
+</head>
+<body>
+<a class="back-btn" href="../index.html" aria-label="アーカイブ一覧へ戻る">← 一覧へ戻る</a>
+<div class="page">
+  <header class="masthead">
+    <div class="en">AI News Weekly</div>
+    <div class="ja">AIニュース週報</div>
+  </header>
+  <div class="dateline"><span>2026年12月8日号</span><span>2026年12月1日 〜 12月8日 ｜ 全8件</span></div>
+
+  <div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-track"><span>01　米NSAが耐量子暗号への移行を要請、AI大手8社が共同で支持</span><span>02　「Gemini 4 Live」提供開始、音声の初回応答は0.39秒に</span><span>03　ChatGPTの自律エージェント「dots」、有料プラン全体へ拡大</span><span>04　Devin開発のCognition、評価額780億ドルで30億ドル超を調達</span><span>05　Amazonが重み公開の大規模モデル「Ergo」を発表</span><span>06　Qwen4初のオープン版「Qwen4-35B-A3B」が公開</span><span>07　富士通、ゼロから学習した国産LLM「Kozuchi PHOTON」を開発</span><span>08　Sakana AIがスマホアプリを公開、当面は無料で利用可能</span><span>01　米NSAが耐量子暗号への移行を要請、AI大手8社が共同で支持</span><span>02　「Gemini 4 Live」提供開始、音声の初回応答は0.39秒に</span><span>03　ChatGPTの自律エージェント「dots」、有料プラン全体へ拡大</span><span>04　Devin開発のCognition、評価額780億ドルで30億ドル超を調達</span><span>05　Amazonが重み公開の大規模モデル「Ergo」を発表</span><span>06　Qwen4初のオープン版「Qwen4-35B-A3B」が公開</span><span>07　富士通、ゼロから学習した国産LLM「Kozuchi PHOTON」を開発</span><span>08　Sakana AIがスマホアプリを公開、当面は無料で利用可能</span></div>
+  </div>
+
+  <section class="stage" aria-roledescription="carousel" aria-label="今週のAIニュース">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="cards" id="cards">
+      <article class="card active" data-index="0" aria-roledescription="slide" aria-label="1 / 8">
+        <div class="card-top">
+          <span class="tag">セキュリティ</span>
+          <span class="heat" aria-label="熱度5">🔥🔥🔥🔥🔥</span>
+        </div>
+        <div class="kicker">No.01</div>
+        <h2>米NSAが耐量子暗号への移行を要請、AI大手8社が共同で支持</h2>
+        <p class="summary">米国家安全保障局（NSA）が、主要AI企業から暗号の安全性に関わる発見の報告を受けたとして、NIST標準の耐量子暗号（PQC）への移行を急ぐよう呼びかけた。OpenAI・Anthropic・Googleに加え、Amazon・Apple・Cloudflare・Microsoft・Oracleの計8社が支持の共同声明を公表。AnthropicはClaudeの未公開モデルが暗号の理論的な弱点を見つけたと明かしたが、現時点で実用的な攻撃には使えないとしている。Cloudflareは自社の移行目標を2027年へ前倒しした。</p>
+        <div class="meta"><span>出典：AP通信 / TECH NOISY</span><span>2026.12.03</span></div>
+      </article>
+      <article class="card" data-index="1" aria-roledescription="slide" aria-label="2 / 8">
+        <div class="card-top">
+          <span class="tag">Google</span>
+          <span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span>
+        </div>
+        <div class="kicker">No.02</div>
+        <h2>「Gemini 4 Live」提供開始、音声の初回応答は0.39秒に</h2>
+        <p class="summary">Googleが音声対話AI「Gemini 4 Live」と、リアルタイム通訳の「Gemini 4 Live Translate」の提供を始めた。最初の音声応答までの時間は0.39秒と、前世代から3倍以上速くなったとされる。2,000種類以上の音声を備え、生成音声にはSynthIDの透かしを入れる。Live Translateは70以上の言語に対応し、翻訳が始まるまでの遅れもほぼ半分になった。スマートグラス向けは12月10日に提供予定で、外国人客への接客などでも使い道が広がりそうだ。</p>
+        <div class="meta"><span>出典：TECH NOISY（Google発表）</span><span>2026.12.02</span></div>
+      </article>
+      <article class="card" data-index="2" aria-roledescription="slide" aria-label="3 / 8">
+        <div class="card-top">
+          <span class="tag">OpenAI</span>
+          <span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span>
+        </div>
+        <div class="kicker">No.03</div>
+        <h2>ChatGPTの自律エージェント「dots」、有料プラン全体へ拡大</h2>
+        <p class="summary">OpenAIは、ユーザーが決めた目標に向けてクラウドや手元のPCを操作しながら自律的に作業を進める常駐型エージェント「dots」を、Plus・Pro・Business・Enterpriseの各プランへ広げた。11月に一部のPlusユーザーへ先行公開していたもので、当初は対象外だった欧州・スイス・英国でも使えるようになった。利用は18歳以上に限られる。日々の作業をAIに任せる「エージェント」が、一般の有料ユーザーにも本格的に届き始めた形だ。</p>
+        <div class="meta"><span>出典：ITmedia AI+</span><span>2026.12.03</span></div>
+      </article>
+      <article class="card" data-index="3" aria-roledescription="slide" aria-label="4 / 8">
+        <div class="card-top">
+          <span class="tag">資金調達</span>
+          <span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span>
+        </div>
+        <div class="kicker">No.04</div>
+        <h2>Devin開発のCognition、評価額780億ドルで30億ドル超を調達</h2>
+        <p class="summary">AIコーディングエージェント「Devin」を手がける米Cognitionが、30億ドルを超える資金調達を発表した。評価額は780億ドルで、5月の260億ドル、9月の480億ドルから急上昇している。Founders FundやGeneral Catalystなどが主導し、今年の調達総額は60億ドルを超えた。年換算の売上は9月の約9億ドルから14億ドル超へ伸びたという。開発作業をAIに任せたいという企業の需要が、急速に膨らんでいることを示す数字だ。</p>
+        <div class="meta"><span>出典：Let&#x27;s Data Science ほか</span><span>2026.12.03</span></div>
+      </article>
+      <article class="card" data-index="4" aria-roledescription="slide" aria-label="5 / 8">
+        <div class="card-top">
+          <span class="tag">AWS</span>
+          <span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span>
+        </div>
+        <div class="kicker">No.05</div>
+        <h2>Amazonが重み公開の大規模モデル「Ergo」を発表</h2>
+        <p class="summary">AWSは年次イベント「re:Invent 2026」で、重みを公開する大規模言語モデル「Amazon Ergo」を発表した。総パラメーター1.1兆のうち1トークンあたり550億を使うMoE構成で、扱える文脈は100万トークン。Amazon Bedrockでの料金は100万トークンあたり入力1ドル・出力3ドルに設定された。Hugging Faceから重みを入手でき、独自ライセンスの範囲で商用利用もできる。中国勢が強いオープンモデルの分野に、米大手が本格的に乗り出した。</p>
+        <div class="meta"><span>出典：ITmedia AI+</span><span>2026.12.02</span></div>
+      </article>
+      <article class="card" data-index="5" aria-roledescription="slide" aria-label="6 / 8">
+        <div class="card-top">
+          <span class="tag">Alibaba</span>
+          <span class="heat" aria-label="熱度3">🔥🔥🔥</span>
+        </div>
+        <div class="kicker">No.06</div>
+        <h2>Qwen4初のオープン版「Qwen4-35B-A3B」が公開</h2>
+        <p class="summary">中国AlibabaのQwenチームが、次世代Qwen4シリーズで初めて重みを公開した「Qwen4-35B-A3B」をApache 2.0ライセンスで出した。総パラメーター約350億のうち推論時に動くのは約38億と軽く、テキスト・画像・動画を扱えるうえ、100万トークンの文脈にも対応する。主要な実行ツールが公開初日から対応し、一般向けのGPU1枚でも動くと報じられている。手元のPCで高性能なAIを動かす選択肢が、またひとつ広がった。</p>
+        <div class="meta"><span>出典：TECH NOISY / ITmedia AI+</span><span>2026.12.04</span></div>
+      </article>
+      <article class="card" data-index="6" aria-roledescription="slide" aria-label="7 / 8">
+        <div class="card-top">
+          <span class="tag">日本</span>
+          <span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span>
+        </div>
+        <div class="kicker">No.07</div>
+        <h2>富士通、ゼロから学習した国産LLM「Kozuchi PHOTON」を開発</h2>
+        <p class="summary">富士通が、ゼロから学習させた国産の大規模言語モデル「Fujitsu Kozuchi PHOTON 35B A3B」を開発したと発表した。MMLU-ProやGPQA Diamondなど26のベンチマークでGoogleのGemma 4 26B A4Bと比べたところ21項目で上回り、平均スコアは56.5%対37.6%だったという。12月4日から、業務への適用や、複数のモデルを組み合わせる「Multi LLM Orchestrator」の実証を、企業の閉じた環境で始めた。国産AIの実用化に向けた動きとして注目される。</p>
+        <div class="meta"><span>出典：ITmedia AI+</span><span>2026.12.04</span></div>
+      </article>
+      <article class="card" data-index="7" aria-roledescription="slide" aria-label="8 / 8">
+        <div class="card-top">
+          <span class="tag">日本</span>
+          <span class="heat" aria-label="熱度3">🔥🔥🔥</span>
+        </div>
+        <div class="kicker">No.08</div>
+        <h2>Sakana AIがスマホアプリを公開、当面は無料で利用可能</h2>
+        <p class="summary">東京のAIスタートアップSakana AIが、iOSとAndroid向けに「Sakana AI アプリ」の配信を始めた。3月に公開したブラウザ版のチャット「Sakana Chat」と同じ機能を持ち、各国のオープンモデルを調整した「Namazu」や、複数のモデルを使い分ける「Fugu Max」が使える。現在は無料だが、モデルごとに1日・1週間単位の利用上限がある。今後は開発中の新モデルの追加や、たくさん使う人向けの有料プランも用意される予定だ。</p>
+        <div class="meta"><span>出典：ITmedia AI+</span><span>2026.12.02</span></div>
+      </article>
+    </div>
+    <div class="controls">
+      <button class="nav-btn" id="prevBtn" aria-label="前のニュース">←</button>
+      <div class="dots" id="dots"></div>
+      <button class="nav-btn" id="nextBtn" aria-label="次のニュース">→</button>
+    </div>
+    <div class="counter" id="counter">01 / 08</div>
+  </section>
+
+  <div class="footer-note">※本レポートは公開情報をもとに独自に要約したものです。詳細は各出典元をご確認ください。<br>次回は来週更新予定です。</div>
+</div>
+<script>
+(function(){
+  const cards = document.querySelectorAll('.card');
+  const dotsWrap = document.getElementById('dots');
+  const total = cards.length;
+  let current = 0;
+  for(let i=0;i<total;i++){
+    const d = document.createElement('button');
+    d.className = 'dot' + (i===0 ? ' active' : '');
+    d.setAttribute('aria-label', (i+1) + '件目へ');
+    d.addEventListener('click', ()=> goTo(i));
+    dotsWrap.appendChild(d);
+  }
+  const dots = document.querySelectorAll('.dot');
+  const fill = document.getElementById('progressFill');
+  const counter = document.getElementById('counter');
+  const pad = n => String(n).padStart(2,'0');
+  function render(){
+    cards.forEach((c,i)=>{
+      c.classList.remove('active','prev');
+      if(i===current) c.classList.add('active');
+      else if(i<current) c.classList.add('prev');
+    });
+    dots.forEach((d,i)=> d.classList.toggle('active', i===current));
+    fill.style.width = ((current+1)/total*100) + '%';
+    counter.textContent = pad(current+1) + ' / ' + pad(total);
+  }
+  function goTo(i){ current = (i+total)%total; render(); }
+  document.getElementById('nextBtn').addEventListener('click', ()=> goTo(current+1));
+  document.getElementById('prevBtn').addEventListener('click', ()=> goTo(current-1));
+  document.addEventListener('keydown', e=>{
+    if(e.key==='ArrowRight') goTo(current+1);
+    if(e.key==='ArrowLeft') goTo(current-1);
+  });
+  let sx = 0;
+  const stage = document.querySelector('.stage');
+  stage.addEventListener('touchstart', e=>{ sx = e.changedTouches[0].screenX; }, {passive:true});
+  stage.addEventListener('touchend', e=>{
+    const dx = e.changedTouches[0].screenX - sx;
+    if(dx > 50) goTo(current-1);
+    if(dx < -50) goTo(current+1);
+  }, {passive:true});
+  render();
+})();
+</script>
+</body>
+</html>
