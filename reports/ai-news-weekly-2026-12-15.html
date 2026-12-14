@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIニュース週報 ｜ 2026年12月15日号</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Space+Mono:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#f4efe4;--paper2:#ebe3d2;--ink:#1d1a16;--ink-soft:#4f483e;--rule:#1d1a16;--red:#b3261e;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:var(--paper);color:var(--ink);font-family:'Noto Sans JP',sans-serif;overflow-x:hidden;}
+  body{min-height:100vh;padding:20px 16px 48px;
+    background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(29,26,22,.035) 31px 32px);}
+  .page{max-width:860px;margin:0 auto;}
+  .back-btn{display:inline-block;margin-bottom:18px;padding:6px 14px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);
+    font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.04em;text-decoration:none;box-shadow:3px 3px 0 var(--ink);transition:transform .2s ease,box-shadow .2s ease;}
+  .back-btn:hover,.back-btn:focus-visible{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink);outline:none;}
+  .masthead{border-top:4px double var(--rule);border-bottom:4px double var(--rule);padding:14px 0 12px;text-align:center;opacity:0;animation:fade .7s ease forwards;}
+  .meta-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-family:'Space Mono',monospace;font-size:11px;color:var(--ink-soft);letter-spacing:.06em;}
+  .masthead h1{font-family:'Noto Serif JP',serif;font-weight:900;font-size:clamp(28px,7vw,52px);letter-spacing:.08em;line-height:1.25;margin:8px 0 4px;}
+  .masthead .en{font-family:'Playfair Display',serif;font-style:italic;font-size:14px;color:var(--ink-soft);}
+  .sub{margin-top:8px;font-family:'Space Mono',monospace;font-size:12px;}
+  .ticker-wrap{height:40px;overflow:hidden;border-bottom:1px solid var(--rule);background:var(--ink);color:var(--paper);margin-bottom:22px;flex-shrink:0;opacity:0;animation:fade .7s .15s ease forwards;}
+  .ticker-track{display:flex;align-items:center;height:40px;width:max-content;white-space:nowrap;animation:scroll 70s linear infinite;}
+  .ticker-track span{flex:0 0 auto;padding:0 28px;font-size:13px;font-family:'Noto Sans JP',sans-serif;border-right:1px solid rgba(244,239,228,.3);}
+  @keyframes scroll{to{transform:translateX(-50%);}}
+  .stage{max-width:680px;margin:0 auto;opacity:0;animation:fade .7s .3s ease forwards;}
+  .ruler{display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:11px;margin-bottom:6px;}
+  .progress{height:6px;border:1px solid var(--ink);background:var(--paper);margin-bottom:18px;}
+  .progress-fill{height:100%;width:12.5%;background:var(--red);transition:width .45s cubic-bezier(.65,0,.35,1);}
+  .cards{position:relative;height:470px;}
+  .card{position:absolute;inset:0;background:#fbf8f1;border:1.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:28px 30px 24px;display:flex;flex-direction:column;
+    opacity:0;transform:translateX(36px);pointer-events:none;transition:opacity .5s cubic-bezier(.65,0,.35,1),transform .5s cubic-bezier(.65,0,.35,1);}
+  .card.active{opacity:1;transform:none;pointer-events:auto;}
+  .card.prev{transform:translateX(-36px);}
+  .card-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding-bottom:10px;margin-bottom:14px;}
+  .tag{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.08em;background:var(--red);color:#fff;padding:3px 10px;}
+  .heat{font-size:13px;letter-spacing:2px;}
+  .card h2{font-family:'Noto Serif JP',serif;font-weight:900;font-size:clamp(19px,3.6vw,24px);line-height:1.5;margin-bottom:12px;}
+  .summary{font-family:'Noto Serif JP',serif;font-weight:500;font-size:14.5px;line-height:1.95;color:var(--ink-soft);flex-grow:1;}
+  .meta{display:flex;justify-content:space-between;gap:10px;border-top:1px dashed var(--ink);padding-top:10px;margin-top:12px;font-family:'Space Mono',monospace;font-size:11px;}
+  .num{position:absolute;top:-13px;right:18px;background:var(--paper);padding:0 8px;font-family:'Space Mono',monospace;font-size:12px;font-weight:700;}
+  .controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:28px;}
+  .nav-btn{width:44px;height:44px;border:1.5px solid var(--ink);background:var(--paper);font-size:18px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .2s ease,box-shadow .2s ease,background .2s;}
+  .nav-btn:hover{background:var(--ink);color:var(--paper);}
+  .nav-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink);}
+  .dots{display:flex;gap:7px;}
+  .dot{width:9px;height:9px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;padding:0;transition:all .3s;}
+  .dot.active{background:var(--red);border-color:var(--red);width:22px;}
+  .counter{text-align:center;margin-top:12px;font-family:'Space Mono',monospace;font-size:13px;}
+  .footer-note{margin-top:32px;text-align:center;font-size:11px;color:var(--ink-soft);line-height:1.8;}
+  @keyframes fade{from{opacity:0;transform:translateY(-10px);}to{opacity:1;transform:none;}}
+  @media (max-width:520px){
+    .cards{height:620px;}
+    .card{padding:24px 20px 20px;box-shadow:4px 4px 0 var(--ink);}
+    .controls{gap:10px;}
+    .dots{gap:5px;}
+    .dot.active{width:16px;}
+  }
+  @media (prefers-reduced-motion:reduce){.ticker-track{animation:none;}.card{transition:none;}}
+</style>
+</head>
+<body>
+<a class="back-btn" href="../index.html" aria-label="アーカイブ一覧へ戻る">← 一覧へ戻る</a>
+<div class="page">
+  <header class="masthead">
+    <div class="meta-row"><span>VOL. 2026-12-15</span><span>WEEKLY EDITION</span><span>TOKYO</span></div>
+    <h1>AIニュース週報</h1>
+    <div class="en">The AI Weekly Gazette</div>
+    <div class="sub">2026年12月8日 〜 12月15日 ｜ 全8件</div>
+  </header>
+  <div class="ticker-wrap"><div class="ticker-track"><span>01 ― OpenAIが「GPT-6.3 Astra」を公開、Codexで最長24時間の連続作業に対応</span><span>02 ― TIME誌「今年の人」にAnthropicのダリオ・アモデイCEO</span><span>03 ― Googleが画像モデル「Nano Banana 3」を発表、物体ごとの部分編集が可能に</span><span>04 ― Anthropic、広く使われる暗号の解読研究へのClaude利用を禁止</span><span>05 ― DeepSeekが上海で上場検討、評価額2,500億ドル規模と報道</span><span>06 ― Microsoftのスミス社長、最先端AIの公開前安全評価の義務化を議会に要請</span><span>07 ― 日立製作所とSakana AIが戦略提携、サイバー防御と国産AIで協業</span><span>08 ― SB Intuitionsが医療特化LLM「Med-Sarashina」を発表</span><span>01 ― OpenAIが「GPT-6.3 Astra」を公開、Codexで最長24時間の連続作業に対応</span><span>02 ― TIME誌「今年の人」にAnthropicのダリオ・アモデイCEO</span><span>03 ― Googleが画像モデル「Nano Banana 3」を発表、物体ごとの部分編集が可能に</span><span>04 ― Anthropic、広く使われる暗号の解読研究へのClaude利用を禁止</span><span>05 ― DeepSeekが上海で上場検討、評価額2,500億ドル規模と報道</span><span>06 ― Microsoftのスミス社長、最先端AIの公開前安全評価の義務化を議会に要請</span><span>07 ― 日立製作所とSakana AIが戦略提携、サイバー防御と国産AIで協業</span><span>08 ― SB Intuitionsが医療特化LLM「Med-Sarashina」を発表</span></div></div>
+  <section class="stage" id="stage" aria-roledescription="carousel">
+    <div class="ruler"><span>TOP STORIES</span><span id="rulerLabel">01 / 08</span></div>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="cards" id="cards">
+      <article class="card active" aria-roledescription="slide" aria-label="1 / 8">
+        <div class="card-top"><span class="tag">OpenAI</span><span class="heat" aria-label="熱度5">🔥🔥🔥🔥🔥</span></div>
+        <h2>OpenAIが「GPT-6.3 Astra」を公開、Codexで最長24時間の連続作業に対応</h2>
+        <p class="summary">OpenAIは12月11日、新モデルGPT-6.3 AstraをChatGPTとCodexの有料プラン（Plus・Pro・Business・Edu・Enterprise）向けに公開し、同日APIでも提供を始めた。音声や動画をそのまま理解できるようになったほか、Codexなどで1つのタスクに最長24時間取り組める「persistent mode」を追加。API料金は前モデルと同じ水準に据え置かれ、Plus・Pro・Businessの利用上限は3倍に引き上げられた。</p>
+        <div class="meta"><span>出典：OpenAI発表／国内AIニュースまとめ各紙</span><span>2026.12.11</span></div>
+        <div class="num">No.01</div>
+      </article>
+      <article class="card" aria-roledescription="slide" aria-label="2 / 8">
+        <div class="card-top"><span class="tag">人物</span><span class="heat" aria-label="熱度5">🔥🔥🔥🔥🔥</span></div>
+        <h2>TIME誌「今年の人」にAnthropicのダリオ・アモデイCEO</h2>
+        <p class="summary">米TIME誌は12月10日、2026年の「パーソン・オブ・ザ・イヤー」にAnthropicのダリオ・アモデイCEOを選んだ。新しい知性を切り開き、その可能性と危険の両方に向き合った人物として評価したと報じられている。11月の株式上場から約3週間後の選出で、強力なモデルの公開を見送った判断や、国防総省との契約で大量監視などに関する一線を譲らなかった姿勢も取り上げられた。</p>
+        <div class="meta"><span>出典：The Next Web／ABC7 ほか</span><span>2026.12.10</span></div>
+        <div class="num">No.02</div>
+      </article>
+      <article class="card" aria-roledescription="slide" aria-label="3 / 8">
+        <div class="card-top"><span class="tag">Google</span><span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span></div>
+        <h2>Googleが画像モデル「Nano Banana 3」を発表、物体ごとの部分編集が可能に</h2>
+        <p class="summary">Googleは12月8日、画像の生成・編集モデルNano Banana 3を発表した。画像内の物体をタップや手描き、文章で選び、その部分だけを編集できるのが特徴。背景・物体・文字をレイヤーに分けたり、透明背景や編集可能なSVGで出力したりもできる。ネイティブで2Kまで生成し、8Kまでの拡大にも対応。生成画像にはSynthIDの電子透かしが付き、Geminiアプリなどで使える。</p>
+        <div class="meta"><span>出典：Google発表／国内AIニュースまとめ各紙</span><span>2026.12.08</span></div>
+        <div class="num">No.03</div>
+      </article>
+      <article class="card" aria-roledescription="slide" aria-label="4 / 8">
+        <div class="card-top"><span class="tag">安全対策</span><span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span></div>
+        <h2>Anthropic、広く使われる暗号の解読研究へのClaude利用を禁止</h2>
+        <p class="summary">Anthropicは12月8日ごろ、標準的な暗号方式や耐量子暗号、安全な通信プロトコルを破る新たな手法の研究にClaudeを使うことを禁じる仕組みを導入した。Mythos 5.2、Opus 5.5、Fable 5.2の全利用者が対象で、認定セキュリティ研究者向けの制度も例外としない。暗号と重なる一部の数学研究まで止まる可能性を認めつつ、影響を減らすよう取り組むとしている。</p>
+        <div class="meta"><span>出典：TechCrunch</span><span>2026.12.08</span></div>
+        <div class="num">No.04</div>
+      </article>
+      <article class="card" aria-roledescription="slide" aria-label="5 / 8">
+        <div class="card-top"><span class="tag">資金調達</span><span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span></div>
+        <h2>DeepSeekが上海で上場検討、評価額2,500億ドル規模と報道</h2>
+        <p class="summary">ロイターは12月10日、中国のAI企業DeepSeekが上海市場への株式上場を検討しており、約2,500億ドルの企業評価額を目指していると報じた。10月時点の評価額の3倍近くにあたり、2027年2月上旬までの申請を視野に入れているという。本稿執筆時点で同社による正式な発表は確認できておらず、計画は関係者の話として報じられている段階だ。</p>
+        <div class="meta"><span>出典：Reuters報道（SCMP ほか）</span><span>2026.12.10</span></div>
+        <div class="num">No.05</div>
+      </article>
+      <article class="card" aria-roledescription="slide" aria-label="6 / 8">
+        <div class="card-top"><span class="tag">規制・政策</span><span class="heat" aria-label="熱度3">🔥🔥🔥</span></div>
+        <h2>Microsoftのスミス社長、最先端AIの公開前安全評価の義務化を議会に要請</h2>
+        <p class="summary">Microsoftのブラッド・スミス社長は12月8日、最先端のAIモデルを公開する前に政府が安全性を評価する仕組みを義務づけるよう、米議会に求めたと報じられている。2027年前半までの超党派の立法や、評価結果によって公開を保留できる権限、評価人材の増員などを柱に挙げた。提案段階であり法制化されたわけではないが、大手IT企業自らが規制強化を求めた点が注目されている。</p>
+        <div class="meta"><span>出典：国内AIニュースまとめ各紙（報道ベース）</span><span>2026.12.08</span></div>
+        <div class="num">No.06</div>
+      </article>
+      <article class="card" aria-roledescription="slide" aria-label="7 / 8">
+        <div class="card-top"><span class="tag">日本</span><span class="heat" aria-label="熱度3">🔥🔥🔥</span></div>
+        <h2>日立製作所とSakana AIが戦略提携、サイバー防御と国産AIで協業</h2>
+        <p class="summary">日立製作所とSakana AIは12月11日、フィジカルAIを安全に社会へ広げるための戦略提携を結んだ。Sakana AIのセキュリティ特化型LLM「Sakana Fugu Cyber」と日立の制御システム（OT）の知見を組み合わせ、脆弱性の発見から修正コードの作成・検証までを支援する。機密データ向けのオンプレミス提供も目指し、国産モデル「Sakana Sawara」の小型版は2027年春の公開を予定している。</p>
+        <div class="meta"><span>出典：国内AIニュースまとめ各紙</span><span>2026.12.11</span></div>
+        <div class="num">No.07</div>
+      </article>
+      <article class="card" aria-roledescription="slide" aria-label="8 / 8">
+        <div class="card-top"><span class="tag">日本</span><span class="heat" aria-label="熱度3">🔥🔥🔥</span></div>
+        <h2>SB Intuitionsが医療特化LLM「Med-Sarashina」を発表</h2>
+        <p class="summary">ソフトバンク系のSB Intuitionsは12月8日、国産LLM「Sarashina」をベースにした医療特化モデルMed-Sarashinaを発表した。医師国家試験を題材にしたベンチマークIgakuQAのテキスト問題で0.950を記録し、国内開発の医療向けLLMとして最高水準だとしている。ただし他モデルと評価条件が完全には一致しないと注記されている。順天堂大学などと共同研究を進めているという。</p>
+        <div class="meta"><span>出典：国内AIニュースまとめ各紙</span><span>2026.12.08</span></div>
+        <div class="num">No.08</div>
+      </article>
+    </div>
+    <div class="controls">
+      <button class="nav-btn" id="prevBtn" aria-label="前のニュース">←</button>
+      <div class="dots" id="dots"></div>
+      <button class="nav-btn" id="nextBtn" aria-label="次のニュース">→</button>
+    </div>
+    <div class="counter" id="counter">01 / 08</div>
+  </section>
+  <p class="footer-note">※本レポートは公開情報をもとにした要約です。報道段階の情報を含みます。詳細は各出典元をご確認ください。</p>
+</div>
+<script>
+(function(){
+  var cards=document.querySelectorAll('.card'),total=cards.length,cur=0;
+  var dotsWrap=document.getElementById('dots');
+  for(var i=0;i<total;i++){(function(i){var d=document.createElement('button');d.className='dot';d.setAttribute('aria-label',(i+1)+'件目へ');d.addEventListener('click',function(){go(i);});dotsWrap.appendChild(d);})(i);}
+  var dots=dotsWrap.querySelectorAll('.dot');
+  function pad(n){return String(n).padStart(2,'0');}
+  function render(){
+    cards.forEach(function(c,i){c.classList.remove('active','prev');if(i===cur)c.classList.add('active');else if(i<cur)c.classList.add('prev');});
+    dots.forEach(function(d,i){d.classList.toggle('active',i===cur);});
+    document.getElementById('progressFill').style.width=((cur+1)/total*100)+'%';
+    var t=pad(cur+1)+' / '+pad(total);
+    document.getElementById('counter').textContent=t;document.getElementById('rulerLabel').textContent=t;
+  }
+  function go(i){cur=(i+total)%total;render();}
+  document.getElementById('nextBtn').addEventListener('click',function(){go(cur+1);});
+  document.getElementById('prevBtn').addEventListener('click',function(){go(cur-1);});
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+  var sx=0,st=document.getElementById('stage');
+  st.addEventListener('touchstart',function(e){sx=e.changedTouches[0].screenX;},{passive:true});
+  st.addEventListener('touchend',function(e){var dx=e.changedTouches[0].screenX-sx;if(dx>50)go(cur-1);if(dx<-50)go(cur+1);},{passive:true});
+  render();
+})();
+</script>
+</body>
+</html>
