@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIニュース週報 ｜ 2026年12月15日 〜 12月22日</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f14;--panel:#0f171f;--line:#1d2b38;--grid:rgba(57,255,176,.05);--ink:#dce7ee;--muted:#7d93a3;--acc:#39ffb0;--acc2:#ffb547;--red:#ff5d6c}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:var(--bg);color:var(--ink);overflow-x:hidden;overflow-x:clip}
+body{min-height:100vh;font-family:"Noto Sans JP",sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;padding:20px 16px 48px}
+.mono{font-family:"Space Mono",monospace}
+.back-btn{display:inline-flex;align-items:center;gap:6px;margin:0 0 20px;padding:7px 14px;border:1px solid var(--acc);border-radius:4px;color:var(--acc);background:rgba(57,255,176,.06);
+  font-family:"Space Mono","Noto Sans JP",monospace;font-size:12px;letter-spacing:.04em;text-decoration:none;transition:background .2s,color .2s}
+.back-btn:hover,.back-btn:focus-visible{background:var(--acc);color:#04110b;outline:none}
+.wrap{max-width:760px;margin:0 auto}
+header{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:18px 20px;margin-bottom:14px;opacity:0;animation:in .6s .05s forwards}
+.sys{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:"Space Mono",monospace;font-size:11px;color:var(--muted);margin-bottom:8px}
+.sys .live{color:var(--acc)}
+.sys .live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:6px;box-shadow:0 0 8px var(--acc);animation:blink 1.6s infinite}
+h1{font-size:clamp(22px,5.4vw,32px);font-weight:700;letter-spacing:.02em;line-height:1.35}
+h1 span{color:var(--acc)}
+.sub{font-family:"Space Mono","Noto Sans JP",monospace;font-size:12px;color:var(--muted);margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.stat{border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+.stat .k{font-family:"Space Mono",monospace;font-size:10px;color:var(--muted);letter-spacing:.08em}
+.stat .v{font-family:"Space Mono",monospace;font-size:18px;color:var(--acc)}
+.ticker-wrap{height:40px;overflow:hidden;border:1px solid var(--line);border-radius:4px;background:#071016;margin-bottom:14px;flex-shrink:0;opacity:0;animation:in .6s .15s forwards}
+.ticker-track{display:flex;align-items:center;height:40px;width:max-content;white-space:nowrap;animation:tick 60s linear infinite}
+.ticker-track span{flex:0 0 auto;padding:0 26px;font-size:13px;color:var(--ink)}
+.ticker-track b{font-family:"Space Mono",monospace;color:var(--acc2);margin-right:6px}
+@keyframes tick{to{transform:translateX(-50%)}}
+.panel{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:14px;opacity:0;animation:in .6s .25s forwards}
+.progress{height:3px;background:var(--line);border-radius:2px;overflow:hidden;margin-bottom:14px}
+.progress i{display:block;height:100%;width:12.5%;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .45s cubic-bezier(.65,0,.35,1)}
+.cards{display:grid;touch-action:pan-y}
+.card{grid-area:1/1;display:flex;flex-direction:column;padding:18px 18px 16px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(180deg,#111c26,#0d151c);
+  opacity:0;transform:translateX(30px);pointer-events:none;visibility:hidden;transition:opacity .45s cubic-bezier(.65,0,.35,1),transform .45s cubic-bezier(.65,0,.35,1),visibility 0s .45s}
+.card.active{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .45s cubic-bezier(.65,0,.35,1),transform .45s cubic-bezier(.65,0,.35,1)}
+.card.prev{transform:translateX(-30px)}
+.card-head{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.idx{font-family:"Space Mono",monospace;font-size:12px;color:var(--acc2)}
+.tag{font-size:11px;font-weight:700;color:#04110b;background:var(--acc);padding:2px 10px;border-radius:3px;letter-spacing:.04em}
+.heat{margin-left:auto;font-size:13px;letter-spacing:1px}
+.card h2{font-size:clamp(17px,3.6vw,21px);line-height:1.55;margin-bottom:12px;overflow-wrap:anywhere}
+.summary{font-size:14px;line-height:1.9;color:#b9c7d1;flex-grow:1}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-top:14px;padding-top:10px;border-top:1px dashed var(--line);font-family:"Space Mono","Noto Sans JP",monospace;font-size:11px;color:var(--muted)}
+.controls{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:16px}
+.nav-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:4px;background:#0b141b;color:var(--acc);font-size:16px;cursor:pointer;transition:all .2s}
+.nav-btn:hover,.nav-btn:focus-visible{border-color:var(--acc);background:rgba(57,255,176,.1);outline:none}
+.dots{display:flex;gap:7px}
+.dot{width:8px;height:8px;border:0;border-radius:2px;background:var(--line);cursor:pointer;padding:0;transition:all .3s}
+.dot.active{background:var(--acc);width:20px}
+.counter{text-align:center;margin-top:10px;font-family:"Space Mono",monospace;font-size:12px;color:var(--muted);letter-spacing:.12em}
+footer{margin-top:22px;text-align:center;font-size:11px;color:var(--muted);line-height:1.8}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:.3}}
+@media (max-width:420px){.stats{grid-template-columns:repeat(3,1fr)}.stat .v{font-size:15px}.card{padding:16px 14px}.nav-btn{width:38px;height:38px}.dots{gap:5px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}header,.ticker-wrap,.panel{opacity:1}}
+</style>
+</head>
+<body>
+<a class="back-btn" href="../index.html" aria-label="アーカイブ一覧へ戻る">← 一覧へ戻る</a>
+<div class="wrap">
+  <header>
+    <div class="sys"><span class="live">LIVE FEED</span><span>AI NEWS WEEKLY</span><span>ISSUE 2026-12-22</span></div>
+    <h1>AIニュース週報 <span>//</span> 今週の8件</h1>
+    <div class="sub">2026年12月15日 〜 12月22日 ｜ 全8件</div>
+    <div class="stats">
+      <div class="stat"><div class="k">ITEMS</div><div class="v">08</div></div>
+      <div class="stat"><div class="k">MAX HEAT</div><div class="v">🔥5</div></div>
+      <div class="stat"><div class="k">JAPAN</div><div class="v">02</div></div>
+    </div>
+  </header>
+  <div class="ticker-wrap" aria-hidden="true"><div class="ticker-track"><span><b>01</b> 米4州がOpenAI・Anthropicなど9社を提訴 高リスクAIの開発停止と外部監査を要求</span><span><b>02</b> AIを使ったサイバー攻撃が米政府機関に拡大 Googleは防御専用「Gemini Titanium」</span><span><b>03</b> Google、子どものGemini利用めぐりFTCと10億ドルで和解へ</span><span><b>04</b> ChatGPTが声でパソコンを操作する「Skydive」 作業時間を大幅に短縮</span><span><b>05</b> 高速モデル「Gemini Helium」登場 無料ユーザーの標準モデルに</span><span><b>06</b> Claudeが生んだ科学仮説を公開「Claude Conjectures」 検証に最大1億ドルを助成</span><span><b>07</b> 日本政府がOpenAIとサイバー防御で協力覚書 脆弱性情報の共有や共同訓練へ</span><span><b>08</b> Meta「Muse Video 2」発表 音声つき30秒動画を生成、日本で音声モードも開始</span><span><b>01</b> 米4州がOpenAI・Anthropicなど9社を提訴 高リスクAIの開発停止と外部監査を要求</span><span><b>02</b> AIを使ったサイバー攻撃が米政府機関に拡大 Googleは防御専用「Gemini Titanium」</span><span><b>03</b> Google、子どものGemini利用めぐりFTCと10億ドルで和解へ</span><span><b>04</b> ChatGPTが声でパソコンを操作する「Skydive」 作業時間を大幅に短縮</span><span><b>05</b> 高速モデル「Gemini Helium」登場 無料ユーザーの標準モデルに</span><span><b>06</b> Claudeが生んだ科学仮説を公開「Claude Conjectures」 検証に最大1億ドルを助成</span><span><b>07</b> 日本政府がOpenAIとサイバー防御で協力覚書 脆弱性情報の共有や共同訓練へ</span><span><b>08</b> Meta「Muse Video 2」発表 音声つき30秒動画を生成、日本で音声モードも開始</span></div></div>
+  <section class="panel" aria-label="ニューススライダー">
+    <div class="progress"><i id="bar"></i></div>
+    <div class="cards" id="cards">
+      <article class="card active" data-index="0" aria-roledescription="スライド" aria-label="1 / 8">
+        <div class="card-head">
+          <span class="idx">#01</span>
+          <span class="tag">規制・訴訟</span>
+          <span class="heat" aria-label="熱度5">🔥🔥🔥🔥🔥</span>
+        </div>
+        <h2>米4州がOpenAI・Anthropicなど9社を提訴 高リスクAIの開発停止と外部監査を要求</h2>
+        <p class="summary">12月16日、ロードアイランド、ケンタッキー、ニューメキシコ、ニューハンプシャーの4州が、Anthropic、Google、OpenAI、Meta、SpaceXの米5社と、Alibaba、DeepSeekなど中国4社を連邦裁判所に提訴した。独立した専門家が安全を確認するまで高リスクAIの訓練・公開を止めることや、企業負担での安全監視人の設置、公開前の独立監査などを求めている。個別の被害ではなく、開発のあり方そのものを問う異例の訴訟だ。</p>
+        <div class="meta"><span>SRC ▸ NPR／OPB</span><span>2026.12.16</span></div>
+      </article>
+      <article class="card" data-index="1" aria-roledescription="スライド" aria-label="2 / 8">
+        <div class="card-head">
+          <span class="idx">#02</span>
+          <span class="tag">セキュリティ</span>
+          <span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span>
+        </div>
+        <h2>AIを使ったサイバー攻撃が米政府機関に拡大 Googleは防御専用「Gemini Titanium」</h2>
+        <p class="summary">AIを悪用した一連のハッキングで、NASAやエネルギー省など多くの機関が被害を受け、約40州の失業保険システムにも影響が出たと報じられている。こうした中、Google DeepMindは12月16日、脆弱性の発見やパッチ作成、マルウェア解析に特化した防御用モデル「Gemini Titanium」を発表した。提供先は重要インフラ事業者や同盟国の政府、認定を受けた研究者に限られる。攻撃と防御の両面で、AIの比重が急速に高まっている。</p>
+        <div class="meta"><span>SRC ▸ Reuters・WSJほか報道／Google DeepMind</span><span>2026.12.14〜16</span></div>
+      </article>
+      <article class="card" data-index="2" aria-roledescription="スライド" aria-label="3 / 8">
+        <div class="card-head">
+          <span class="idx">#03</span>
+          <span class="tag">プライバシー</span>
+          <span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span>
+        </div>
+        <h2>Google、子どものGemini利用めぐりFTCと10億ドルで和解へ</h2>
+        <p class="summary">米連邦取引委員会（FTC）は、13歳未満の子どもに保護者の適切な同意なくGeminiを初期設定で有効にしていたとして、Googleが10億ドルを支払う和解案を発表した。児童オンラインプライバシー保護規則に基づく額として過去最大とされる。AIチャット機能のない子ども向け検索の提供、保護者によるGeminiの管理機能、データ削除なども求められており、連邦地裁の承認を経て効力が生じる。</p>
+        <div class="meta"><span>SRC ▸ MediaPost／FTC発表報道</span><span>2026.12.16</span></div>
+      </article>
+      <article class="card" data-index="3" aria-roledescription="スライド" aria-label="4 / 8">
+        <div class="card-head">
+          <span class="idx">#04</span>
+          <span class="tag">OpenAI</span>
+          <span class="heat" aria-label="熱度4">🔥🔥🔥🔥</span>
+        </div>
+        <h2>ChatGPTが声でパソコンを操作する「Skydive」 作業時間を大幅に短縮</h2>
+        <p class="summary">OpenAIはMac版ChatGPTに、画面を見ながら音声の指示でパソコンを操作する新機能「Skydive」を追加した。ベンチマークでは11分かかっていた作業が約2分に縮んだとしている。まずはProプラン以上で提供され、12月18日にはWindowsアプリにも広がった。条件を満たすPlusユーザーには、1月初旬まで週1時間の無料試用枠が用意されたと報じられている。起動中は利用枠を消費し続ける点に注意が必要だ。</p>
+        <div class="meta"><span>SRC ▸ ギズモード・ジャパン／OpenAIヘルプ</span><span>2026.12.15〜18</span></div>
+      </article>
+      <article class="card" data-index="4" aria-roledescription="スライド" aria-label="5 / 8">
+        <div class="card-head">
+          <span class="idx">#05</span>
+          <span class="tag">Google</span>
+          <span class="heat" aria-label="熱度3">🔥🔥🔥</span>
+        </div>
+        <h2>高速モデル「Gemini Helium」登場 無料ユーザーの標準モデルに</h2>
+        <p class="summary">Googleは12月18日、100万トークンの長い文脈を扱える高速モデル「Gemini Helium」を公開した。無料ユーザーには自動で選ばれる標準モデルとなり、APIでは入力100万トークンあたり1.5ドル、出力は7.5ドルで提供される。同じ週には、70以上の言語に対応する音声モデル「Gemini Live 1」や、最長5分の楽曲を作る「Lyria 4」も発表されており、Googleの年末の発表ラッシュが続いた。</p>
+        <div class="meta"><span>SRC ▸ TECH NOISY／AI週刊まとめ各社</span><span>2026.12.15〜18</span></div>
+      </article>
+      <article class="card" data-index="5" aria-roledescription="スライド" aria-label="6 / 8">
+        <div class="card-head">
+          <span class="idx">#06</span>
+          <span class="tag">Anthropic</span>
+          <span class="heat" aria-label="熱度3">🔥🔥🔥</span>
+        </div>
+        <h2>Claudeが生んだ科学仮説を公開「Claude Conjectures」 検証に最大1億ドルを助成</h2>
+        <p class="summary">Anthropicは12月17日、Claudeが生み出した多数の生物学の仮説を公開カタログ「Claude Conjectures」として発表し、検証に取り組む研究者へ総額最大1億ドルを助成すると明らかにした。対象は主に分子生物学分野の大学・非営利の研究者で、1件あたり12万ドルの資金と10万ドル分のClaude利用クレジットが提供されると報じられている。AIが仮説を立てる側に回る試みとして、研究者の間で注目を集めている。</p>
+        <div class="meta"><span>SRC ▸ Anthropic発表／各社報道</span><span>2026.12.17</span></div>
+      </article>
+      <article class="card" data-index="6" aria-roledescription="スライド" aria-label="7 / 8">
+        <div class="card-head">
+          <span class="idx">#07</span>
+          <span class="tag">日本</span>
+          <span class="heat" aria-label="熱度3">🔥🔥🔥</span>
+        </div>
+        <h2>日本政府がOpenAIとサイバー防御で協力覚書 脆弱性情報の共有や共同訓練へ</h2>
+        <p class="summary">内閣官房の国家サイバー統括室は12月15日、OpenAIとサイバーセキュリティ分野の協力覚書を結んだ。サイバー脅威やAIに関する情報共有と技術対話、人材育成と専門家交流、政府機関や重要インフラ向けの防御技術の共有が柱となる。まだ対策されていない脆弱性の情報共有や、AIを活用した防御訓練の共同実施も盛り込まれた。AIを悪用した攻撃が世界で増える中、国としての備えを固める動きだ。</p>
+        <div class="meta"><span>SRC ▸ 電波新聞デジタル</span><span>2026.12.15</span></div>
+      </article>
+      <article class="card" data-index="7" aria-roledescription="スライド" aria-label="8 / 8">
+        <div class="card-head">
+          <span class="idx">#08</span>
+          <span class="tag">Meta</span>
+          <span class="heat" aria-label="熱度3">🔥🔥🔥</span>
+        </div>
+        <h2>Meta「Muse Video 2」発表 音声つき30秒動画を生成、日本で音声モードも開始</h2>
+        <p class="summary">Metaは12月16日、音声つきで最長30秒の動画を作る「Muse Video 2」と、画像の生成・編集に対応する「Muse Image 2」をAPI向けに発表した。料金は動画が1秒あたり0.08ドル、画像は1枚0.01ドルとされる。12月18日にはAIアシスタント「Muse」の音声モードが日本でも使えるようになった。動画生成では快手のKling 4.5やByteDanceのSeedance 2.6も新版を打ち出しており、競争が激しさを増している。</p>
+        <div class="meta"><span>SRC ▸ TECH NOISY／AI週刊まとめ各社</span><span>2026.12.16〜18</span></div>
+      </article>
+    </div>
+    <div class="controls">
+      <button class="nav-btn" id="prev" aria-label="前の記事">◀</button>
+      <div class="dots" id="dots"></div>
+      <button class="nav-btn" id="next" aria-label="次の記事">▶</button>
+    </div>
+    <div class="counter" id="counter">01 / 08</div>
+  </section>
+  <footer>※本レポートは公開情報をもとにした要約です。詳細は各出典元をご確認ください。<br>次回は来週更新予定です。</footer>
+</div>
+<script>
+(function(){
+  var cards=document.querySelectorAll('.card'),total=cards.length,cur=0;
+  var dotsWrap=document.getElementById('dots'),bar=document.getElementById('bar'),counter=document.getElementById('counter');
+  for(var i=0;i<total;i++){(function(i){var b=document.createElement('button');b.className='dot';b.setAttribute('aria-label',(i+1)+'件目へ');b.onclick=function(){go(i)};dotsWrap.appendChild(b);})(i);}
+  var dots=dotsWrap.children;
+  function pad(n){return (n<10?'0':'')+n}
+  function render(){
+    for(var i=0;i<total;i++){cards[i].classList.toggle('active',i===cur);cards[i].classList.toggle('prev',i<cur);dots[i].classList.toggle('active',i===cur);}
+    bar.style.width=((cur+1)/total*100)+'%';counter.textContent=pad(cur+1)+' / '+pad(total);
+  }
+  function go(i){cur=(i+total)%total;render();}
+  document.getElementById('next').onclick=function(){go(cur+1)};
+  document.getElementById('prev').onclick=function(){go(cur-1)};
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1);});
+  var sx=0,sy=0,el=document.getElementById('cards');
+  el.addEventListener('touchstart',function(e){sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});
+  el.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(cur+(dx<0?1:-1));},{passive:true});
+  render();
+})();
+</script>
+</body>
+</html>
